@@ -65,13 +65,46 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 .card.locked{cursor:not-allowed;filter:grayscale(1);opacity:.6;box-shadow:none}
 .card.locked:hover{transform:none;box-shadow:none}
 .card.locked .go{background:#9aa1b5}
+.faq{padding:8px 0 40px}
+.faq h2,.ask h2{font-size:26px;line-height:1.2;color:var(--navy);margin:0 0 12px}
+.faq details{background:var(--card);border-radius:14px;margin:0 0 10px;padding:0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:800;color:var(--navy);position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:24px;color:var(--cyan);font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--ink)}
+.faq .base{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.ask{border-radius:22px;padding:3px;background-image:var(--grad);margin:0 0 40px}
+.ask>div{background:#fff;border-radius:19px;padding:26px}
+.ask p{margin:0 0 16px}
+.ask .go{display:inline-flex;text-decoration:none}
+.ask small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{background:#0bbcf0;color:#161f78;outline:none}
+.share-btn svg{width:18px;height:18px;flex:none}
+.brand .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-pop{position:fixed;inset:0;background:rgba(20,26,61,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.share-pop.open{display:flex}
+.share-card{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.share-pop{align-items:center}}
+.share-card h3{margin:0 0 4px;color:#161f78;font-size:20px}
+.share-card p{margin:0 0 14px;color:#5a6178;font-size:14px}
+.share-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share-opts a,.share-opts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid #e2e6f0;background:#fff;color:#141a3d;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.share-opts a:hover,.share-opts button:hover{border-color:#161f78}
+.share-close{margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:#5a6178;font:inherit;font-weight:700;cursor:pointer}
+.share-ok{display:block;min-height:20px;margin-top:8px;text-align:center;color:#00a05a;font-weight:700;font-size:14px}
+@media(max-width:720px){.top{position:static}}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
+.share-opts .wide{grid-column:1/-1;background:#161f78;color:#fff;border-color:#161f78}
+.share-opts .wide:hover{background:#0bbcf0;color:#161f78;border-color:#0bbcf0}
 </style>
 </head>
 <body>
 <div class="stripe"></div>
 <div class="top">
 <div class="bar">
-<img src="logo.png" alt="PharmaScience">
+<div class="logo-row"><img src="logo.png" alt="PharmaScience"><button type="button" class="share-btn" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar com cliente</button></div>
 <nav aria-label="Menu principal">
 <ul class="menu">
 <li><a href="#inicio" aria-current="page">Início</a></li>
@@ -80,6 +113,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <li><span class="soon" aria-disabled="true" title="Em breve">Aerofrin · Varejo <small>🔒 Em breve</small></span></li>
 <li><a href="credito.html">Como usar o crédito</a></li>
 <li><a href="#video">Vídeo</a></li>
+<li><a href="#duvidas">Dúvidas</a></li>
 </ul>
 </nav>
 </div>
@@ -136,6 +170,23 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <div class="vframe"><video controls preload="metadata" playsinline poster="video-capa.jpg" src="reforma-medicamentos.mp4" aria-label="Vídeo narrado: do remédio na fábrica até você"></video></div>
 </section>
 
+<section class="faq" id="duvidas">
+<h2>Dúvidas frequentes</h2>
+<details><summary>Quem tem direito ao crédito de 9,25% sobre o estoque?</summary><p>Quem estiver no regime regular da CBS em 2027 e tiver, em 31/12/2026, estoque de medicamentos comprados de empresas no Brasil para revenda. Empresas do Simples Nacional, em regra, não estão nesse regime.<span class="base">LC 214/2025, art. 381, caput e § 1º, I.</span></p></details>
+<details><summary>Até quando preciso lançar o crédito e como ele é usado?</summary><p>O crédito deve ser apurado e apropriado até 30/06/2027. Depois, é usado em 12 parcelas mensais, só para abater CBS, sem devolução em dinheiro. O prazo para usar é de 5 anos.<span class="base">LC 214/2025, art. 381, § 4º, e art. 383.</span></p></details>
+<details><summary>Comprei no Brasil um produto que é importado. O crédito também é de 9,25%?</summary><p>Sim. Para quem comprou de uma empresa no Brasil, o produto foi adquirido no País, mesmo tendo origem estrangeira. Só quem fez a importação diretamente usa outra regra: o crédito é o PIS/Cofins-Importação efetivamente pago.<span class="base">LC 214/2025, art. 381, § 3º, I e II.</span></p></details>
+<details><summary>Vale para produtos com alíquota zero de PIS/Cofins?</summary><p>Em regra, não. A lei exclui os produtos comprados com alíquota zero, isenção, suspensão ou não incidência de PIS/Cofins. Por isso, a análise deve ser feita produto a produto (SKU), com a sua contabilidade.<span class="base">LC 214/2025, art. 381, § 1º, II.</span></p></details>
+<details><summary>Os produtos da Lista Negativa vão dar prejuízo?</summary><p>Pode haver uma possível perda de 2% a 3% nesses produtos, e um possível ganho de 6% a 8% na Lista Positiva. São estimativas de mercado. O que vale é o resultado do mix: avalie o portfólio inteiro, e não cada produto isolado, antes de qualquer decisão comercial.<span class="base">Estimativas de mercado; a lei fixa apenas o crédito de 9,25% (art. 381, § 3º, I).</span></p></details>
+<details><summary>O Preço Fábrica vai cair em 2027?</summary><p>Com o fim do PIS/Cofins, a CMED deve revisar o Preço Fábrica e o Preço Máximo ao Consumidor. A queda não deve ser exatamente de 12% ou de 1,2% e pode não chegar inteira ao preço final, por causa da CBS, do IBS e dos reflexos no ICMS. A metodologia definitiva ainda aguarda resolução da CMED.</p></details>
+</section>
+
+<section class="ask" id="pergunte"><div>
+<h2>Ficou com alguma dúvida?</h2>
+<p>Mande sua pergunta para a equipe da PharmaScience. Respondemos pelo e-mail que você informar.</p>
+<a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSciwcgMOVtLQFZckYFr6syGyAVUVK4o7_uEdLm3ht9KMcCWpA/viewform?usp=header" target="_blank" rel="noopener">Enviar minha dúvida <i>→</i></a>
+<small>Seus dados são usados só para responder à sua dúvida. Conteúdo informativo, que não substitui a análise da contabilidade de cada empresa.</small>
+</div></section>
+
 <p class="note">*Condições no próprio material. Conteúdo informativo, que não substitui a análise da contabilidade de cada empresa.</p>
 </main>
 
@@ -151,5 +202,63 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 
 <div class="stripe"></div>
 <footer class="foot"><img src="logo.png" alt="PharmaScience"><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+<div class="share-pop" id="sharePop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<div class="share-card">
+<h3 id="shareTitle">Compartilhar com cliente</h3>
+<p>Escolha como enviar o link desta página.</p>
+<div class="share-opts">
+<a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a id="shMail" href="#">E-mail</a>
+<a id="shIn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+<button type="button" id="shCopy">Copiar link</button>
+<button type="button" id="shImg" class="wide">Baixar como imagem</button>
+</div>
+<span class="share-ok" id="shOk" aria-live="polite"></span>
+<button type="button" class="share-close" id="shClose">Fechar</button>
+</div>
+</div>
+<script>
+(function(){
+var pop=document.getElementById('sharePop'),ok=document.getElementById('shOk');
+function info(){var url=location.href.split('#')[0];var title=document.title;
+ var text='Material da PharmaScience sobre a Reforma Tributária: '+title;return{url:url,title:title,text:text}}
+function openPop(){var d=info();
+ document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url);
+ document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+encodeURIComponent(d.text+'\n\n'+d.url);
+ document.getElementById('shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(d.url);
+ ok.textContent='';pop.classList.add('open');document.getElementById('shCopy').focus()}
+function closePop(){pop.classList.remove('open')}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+ return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+ try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}document.body.removeChild(a)})}
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var d=info();
+ var touch=window.matchMedia('(pointer:coarse)').matches;
+ if(navigator.share&&touch){navigator.share({title:d.title,text:d.text,url:d.url}).catch(function(){})}else{openPop()}})});
+document.getElementById('shCopy').addEventListener('click',function(){copy(info().url).then(function(){ok.textContent='Link copiado. É só colar na mensagem.'},function(){ok.textContent=info().url})});
+document.getElementById('shClose').addEventListener('click',closePop);
+pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('shImg'),ok=document.getElementById('shOk'),pop=document.getElementById('sharePop');
+function lib(){return window.html2canvas?Promise.resolve():new Promise(function(res,rej){var s=document.createElement('script');
+ s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function name(){return (document.title||'pagina').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()+'.png'}
+b.addEventListener('click',function(){ok.textContent='Gerando a imagem…';b.disabled=true;
+ lib().then(function(){pop.classList.remove('open');
+  var el=document.body,w=el.scrollWidth,h=el.scrollHeight,sc=Math.max(0.5,Math.min(2,Math.sqrt(16e6/(w*h))));
+  return html2canvas(el,{scale:sc,useCORS:true,backgroundColor:'#ffffff',windowWidth:w,
+   ignoreElements:function(e){return e.id==='sharePop'||e.hasAttribute&&e.hasAttribute('data-share')||e.tagName==='VIDEO'}})})
+ .then(function(c){return new Promise(function(r){c.toBlob(r,'image/png')})})
+ .then(function(blob){var f=new File([blob],name(),{type:'image/png'});
+  var touch=window.matchMedia('(pointer:coarse)').matches;
+  if(touch&&navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:document.title}).catch(function(){})}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)})
+ .then(function(){ok.textContent='';b.disabled=false},function(){pop.classList.add('open');ok.textContent='Não foi possível gerar a imagem neste navegador.';b.disabled=false})});
+})();
+</script>
 </body>
 </html>
