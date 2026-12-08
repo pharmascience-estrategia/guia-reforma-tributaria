@@ -98,6 +98,15 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 .logo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
 .share-opts .wide{grid-column:1/-1;background:#161f78;color:#fff;border-color:#161f78}
 .share-opts .wide:hover{background:#0bbcf0;color:#161f78;border-color:#0bbcf0}
+.eval{display:inline-flex;align-items:center;gap:7px}
+.soon small.eval{font-weight:700;color:#5a6178}
+.spin{flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid rgba(11,188,240,.25);border-top-color:#0bbcf0;animation:spin 1s linear infinite}
+.go.eval .spin{width:16px;height:16px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.dots::after{content:"…";display:inline-block;width:1.2em;text-align:left;animation:dots 1.4s steps(4,end) infinite;overflow:hidden;vertical-align:bottom}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dots{0%{width:0}100%{width:1.2em}}
+.card.locked{filter:grayscale(.85)}
+@media(prefers-reduced-motion:reduce){.spin,.dots::after{animation:none}}
 </style>
 </head>
 <body>
@@ -109,8 +118,8 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <ul class="menu">
 <li><a href="#inicio" aria-current="page">Início</a></li>
 <li><a href="estoque.html">Estoque 2026→2027</a></li>
-<li><span class="soon" aria-disabled="true" title="Em breve">Aerofrin · Hospitalar <small>🔒 Em breve</small></span></li>
-<li><span class="soon" aria-disabled="true" title="Em breve">Aerofrin · Varejo <small>🔒 Em breve</small></span></li>
+<li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Hospitalar</span></li>
+<li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Varejo</span></li>
 <li><a href="credito.html">Como usar o crédito</a></li>
 <li><a href="#video">Vídeo</a></li>
 <li><a href="#duvidas">Dúvidas</a></li>
@@ -142,7 +151,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <div class="big"><b>0%*</b><span>de IBS e CBS, mais o crédito de 9,25% no estoque</span></div>
 <p>O que o distribuidor hospitalar ganha com o Aerofrin em estoque, como fica o lance na licitação e como a nota fiscal funciona até o hospital ou o órgão público.</p>
 <ul class="chips"><li>Hospitais e licitações</li><li>Órgãos públicos e CEBAS</li><li>Condições em letras miúdas</li></ul>
-<span class="go">🔒 Em breve</span>
+<span class="go eval"><i class="spin" aria-hidden="true"></i>Sendo avaliado por tributarista<span class="dots" aria-hidden="true"></span></span>
 </div></div>
 
 <div class="card locked" aria-disabled="true"><div>
@@ -151,7 +160,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <div class="big"><b>0%*</b><span>de IBS e CBS, mais o crédito de 9,25% no estoque</span></div>
 <p>O que o distribuidor varejo ganha com o Aerofrin em estoque, como fica o preço para a farmácia e como a nota fiscal funciona até o balcão.</p>
 <ul class="chips"><li>Farmácias e redes</li><li>Farmácia Popular</li><li>Condições em letras miúdas</li></ul>
-<span class="go">🔒 Em breve</span>
+<span class="go eval"><i class="spin" aria-hidden="true"></i>Sendo avaliado por tributarista<span class="dots" aria-hidden="true"></span></span>
 </div></div>
 
 <a class="card" href="credito.html"><div>
