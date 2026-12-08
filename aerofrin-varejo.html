@@ -92,11 +92,29 @@ a{color:var(--blue)}
 .li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
 .li:hover,.li:focus-visible{background:var(--navy)}
 @media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{background:#0bbcf0;color:#161f78;outline:none}
+.share-btn svg{width:18px;height:18px;flex:none}
+.brand .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-pop{position:fixed;inset:0;background:rgba(20,26,61,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.share-pop.open{display:flex}
+.share-card{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.share-pop{align-items:center}}
+.share-card h3{margin:0 0 4px;color:#161f78;font-size:20px}
+.share-card p{margin:0 0 14px;color:#5a6178;font-size:14px}
+.share-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share-opts a,.share-opts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid #e2e6f0;background:#fff;color:#141a3d;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.share-opts a:hover,.share-opts button:hover{border-color:#161f78}
+.share-close{margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:#5a6178;font:inherit;font-weight:700;cursor:pointer}
+.share-ok{display:block;min-height:20px;margin-top:8px;text-align:center;color:#00a05a;font-weight:700;font-size:14px}
+.share-opts .wide{grid-column:1/-1;background:#161f78;color:#fff;border-color:#161f78}
+.share-opts .wide:hover{background:#0bbcf0;color:#161f78;border-color:#0bbcf0}
+@media(max-width:600px){.cmp,.hero,.ben,.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:28px}.big{white-space:normal}}
 </style>
 </head>
 <body>
 <div class="stripe"></div>
-<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · Aerofrin · Distribuidor varejo</span><a class="home" href="index.html">← Início</a></div>
+<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · Aerofrin · Distribuidor varejo</span><span class="tools"><button type="button" class="share-btn" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar com cliente</button><a class="home" href="index.html">← Início</a></span></div>
 <header class="band">
 <div class="wrap">
 <span class="tag" style="background:var(--navy)">Aerofrin · sulfato de salbutamol 100mcg</span>
@@ -230,5 +248,63 @@ a{color:var(--blue)}
 
 <div class="stripe"></div>
 <footer class="foot"><img alt="PharmaScience" src="logo.png"/><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+<div class="share-pop" id="sharePop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<div class="share-card">
+<h3 id="shareTitle">Compartilhar com cliente</h3>
+<p>Escolha como enviar o link desta página.</p>
+<div class="share-opts">
+<a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a id="shMail" href="#">E-mail</a>
+<a id="shIn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+<button type="button" id="shCopy">Copiar link</button>
+<button type="button" id="shImg" class="wide">Baixar como imagem</button>
+</div>
+<span class="share-ok" id="shOk" aria-live="polite"></span>
+<button type="button" class="share-close" id="shClose">Fechar</button>
+</div>
+</div>
+<script>
+(function(){
+var pop=document.getElementById('sharePop'),ok=document.getElementById('shOk');
+function info(){var url=location.href.split('#')[0];var title=document.title;
+ var text='Material da PharmaScience sobre a Reforma Tributária: '+title;return{url:url,title:title,text:text}}
+function openPop(){var d=info();
+ document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url);
+ document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+encodeURIComponent(d.text+'\n\n'+d.url);
+ document.getElementById('shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(d.url);
+ ok.textContent='';pop.classList.add('open');document.getElementById('shCopy').focus()}
+function closePop(){pop.classList.remove('open')}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+ return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+ try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}document.body.removeChild(a)})}
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var d=info();
+ var touch=window.matchMedia('(pointer:coarse)').matches;
+ if(navigator.share&&touch){navigator.share({title:d.title,text:d.text,url:d.url}).catch(function(){})}else{openPop()}})});
+document.getElementById('shCopy').addEventListener('click',function(){copy(info().url).then(function(){ok.textContent='Link copiado. É só colar na mensagem.'},function(){ok.textContent=info().url})});
+document.getElementById('shClose').addEventListener('click',closePop);
+pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('shImg'),ok=document.getElementById('shOk'),pop=document.getElementById('sharePop');
+function lib(){return window.html2canvas?Promise.resolve():new Promise(function(res,rej){var s=document.createElement('script');
+ s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function name(){return (document.title||'pagina').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()+'.png'}
+b.addEventListener('click',function(){ok.textContent='Gerando a imagem…';b.disabled=true;
+ lib().then(function(){pop.classList.remove('open');
+  var el=document.body,w=el.scrollWidth,h=el.scrollHeight,sc=Math.max(0.5,Math.min(2,Math.sqrt(16e6/(w*h))));
+  return html2canvas(el,{scale:sc,useCORS:true,backgroundColor:'#ffffff',windowWidth:w,
+   ignoreElements:function(e){return e.id==='sharePop'||e.hasAttribute&&e.hasAttribute('data-share')||e.tagName==='VIDEO'}})})
+ .then(function(c){return new Promise(function(r){c.toBlob(r,'image/png')})})
+ .then(function(blob){var f=new File([blob],name(),{type:'image/png'});
+  var touch=window.matchMedia('(pointer:coarse)').matches;
+  if(touch&&navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:document.title}).catch(function(){})}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)})
+ .then(function(){ok.textContent='';b.disabled=false},function(){pop.classList.add('open');ok.textContent='Não foi possível gerar a imagem neste navegador.';b.disabled=false})});
+})();
+</script>
 </body>
 
