@@ -107,6 +107,13 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 @keyframes dots{0%{width:0}100%{width:1.2em}}
 .card.locked{filter:grayscale(.85)}
 @media(prefers-reduced-motion:reduce){.spin,.dots::after{animation:none}}
+.dl{border-radius:22px;padding:3px;background-image:var(--grad);margin:0 0 40px}
+.dl>div{background:#fff;border-radius:19px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.dl h2{font-size:24px;line-height:1.2;color:var(--navy);margin:0 0 6px}
+.dl p{margin:0;color:var(--mute);max-width:56ch}
+.dl .xls{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;background:#1d6f42;color:#fff;font-weight:800;text-decoration:none}
+.dl .xls:hover,.dl .xls:focus-visible{background:#161f78;outline:none}
+.dl .xls svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -121,6 +128,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Hospitalar</span></li>
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Varejo</span></li>
 <li><a href="credito.html">Como usar o crédito</a></li>
+<li><a href="#ficha">Ficha técnica</a></li>
 <li><a href="#video">Vídeo</a></li>
 <li><a href="#duvidas">Dúvidas</a></li>
 </ul>
@@ -172,6 +180,12 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <span class="go">Abrir o material <i>→</i></span>
 </div></a>
 </div>
+
+<section class="dl" id="ficha"><div>
+<div><h2>Ficha técnica de produtos</h2>
+<p>Planilha em Excel com os 95 medicamentos ativos da PharmaScience: código, produto, EAN (código de barras) e NCM.</p></div>
+<a class="xls" href="ficha-tecnica-produtos-pharmascience.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar planilha (Excel)</a>
+</div></section>
 
 <section class="video" id="video">
 <h2>Veja em vídeo: do remédio na fábrica até você</h2>
