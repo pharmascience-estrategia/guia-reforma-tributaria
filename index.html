@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Oportunidades · Reforma Tributária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--green:#00a05a;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.stripe{height:8px;background:var(--grad)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:1180px;margin:0 auto}
+.bar img{height:42px;width:auto;display:block}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.menu a:hover,.menu a:focus-visible{border-color:var(--navy);outline:none}
+.menu a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(36px,6vw,72px) 0 18px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff;background:var(--navy);margin-bottom:12px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(--navy);margin:0 0 14px;text-wrap:balance}
+.lead{font-size:19px;color:var(--mute);max-width:60ch;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:28px 0 clamp(40px,6vw,72px)}
+.card{display:block;border-radius:22px;padding:3px;background-image:var(--grad);text-decoration:none;color:var(--ink);box-shadow:0 10px 28px rgba(22,31,120,.10);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px rgba(22,31,120,.18);outline:none}
+.card>div{background:#fff;border-radius:19px;padding:26px 26px 24px;height:100%;display:flex;flex-direction:column}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--grad2);color:#fff;font-weight:800;font-size:19px;margin-bottom:14px}
+.card h2{font-size:26px;line-height:1.15;font-weight:800;color:var(--navy);margin:0 0 10px;text-wrap:balance}
+.card p{margin:0 0 16px;color:var(--ink)}
+.big{margin:0 0 14px}
+.big b{display:block;font-size:clamp(40px,6vw,56px);line-height:1;font-weight:800;color:var(--navy);white-space:nowrap}
+.big span{display:block;margin-top:6px;font-size:15px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:13.5px;font-weight:700;color:var(--slate);background:var(--card);border-radius:999px;padding:4px 12px}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;min-height:44px}
+.go i{font-style:normal;color:var(--cyan)}
+.note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding:14px 0 40px;margin:0}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:38px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}.bar{justify-content:center}}
+.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+.band{padding:8px 0 48px}
+.band h2{font-size:26px;color:var(--navy);margin:0 0 12px}
+.video{padding:0 0 36px}
+.video h2{font-size:26px;line-height:1.2;color:var(--navy);margin:0 0 6px}
+.video p{margin:0 0 14px;color:var(--mute)}
+.vframe{border-radius:20px;padding:3px;background-image:var(--grad);box-shadow:0 10px 28px rgba(22,31,120,.12)}
+.vframe video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:17px;background:#fff}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="top">
+<div class="bar">
+<img src="logo.png" alt="PharmaScience">
+<nav aria-label="Menu principal">
+<ul class="menu">
+<li><a href="#inicio" aria-current="page">Início</a></li>
+<li><a href="estoque.html">Estoque 2026→2027</a></li>
+<li><a href="aerofrin-hospitalar.html">Aerofrin · Hospitalar</a></li>
+<li><a href="aerofrin-varejo.html">Aerofrin · Varejo</a></li>
+<li><a href="credito.html">Como usar o crédito</a></li>
+<li><a href="#video">Vídeo</a></li>
+</ul>
+</nav>
+</div>
+</div>
+
+<main class="wrap" id="inicio">
+<header>
+<span class="tag">Reforma Tributária · Medicamentos</span>
+<h1>Guia de Oportunidades durante a transição para a Reforma Tributária</h1>
+<p class="lead">O que muda para o seu estoque na virada de 2026 para 2027. Materiais da PharmaScience, em linguagem simples, com a base legal em letras miúdas. Escolha por onde começar.</p>
+</header>
+
+<div class="cards">
+<a class="card" href="estoque.html"><div>
+<span class="num">1</span>
+<h2>Estoque de medicamentos 2026→2027</h2>
+<div class="big"><b>9,25%</b><span>de crédito presumido de CBS sobre o estoque</span></div>
+<p>Como funciona o crédito do estoque, quem ganha e quem perde nas Listas Positiva e Negativa, o que fazer na prática e como a CMED vai revisar os preços.</p>
+<ul class="chips"><li>Farmácias, redes e distribuidores</li><li>7 blocos</li><li>LC 214/2025</li></ul>
+<span class="go">Abrir o material <i>→</i></span>
+</div></a>
+
+<a class="card" href="aerofrin-hospitalar.html"><div>
+<span class="num">2</span>
+<h2>Aerofrin na virada · Distribuidor hospitalar</h2>
+<div class="big"><b>0%*</b><span>de IBS e CBS, mais o crédito de 9,25% no estoque</span></div>
+<p>O que o distribuidor hospitalar ganha com o Aerofrin em estoque, como fica o lance na licitação e como a nota fiscal funciona até o hospital ou o órgão público.</p>
+<ul class="chips"><li>Hospitais e licitações</li><li>Órgãos públicos e CEBAS</li><li>Condições em letras miúdas</li></ul>
+<span class="go">Abrir o material <i>→</i></span>
+</div></a>
+
+<a class="card" href="aerofrin-varejo.html"><div>
+<span class="num">3</span>
+<h2>Aerofrin na virada · Distribuidor varejo</h2>
+<div class="big"><b>0%*</b><span>de IBS e CBS, mais o crédito de 9,25% no estoque</span></div>
+<p>O que o distribuidor varejo ganha com o Aerofrin em estoque, como fica o preço para a farmácia e como a nota fiscal funciona até o balcão.</p>
+<ul class="chips"><li>Farmácias e redes</li><li>Farmácia Popular</li><li>Condições em letras miúdas</li></ul>
+<span class="go">Abrir o material <i>→</i></span>
+</div></a>
+
+<a class="card" href="credito.html"><div>
+<span class="num">4</span>
+<h2>Como usar o crédito do estoque</h2>
+<div class="big"><b>30/06</b><span>prazo para lançar o crédito em 2027</span></div>
+<p>Passo a passo para apurar, lançar e usar os 9,25% do estoque de Aerofrin, com exemplo de calendário e o caso do produto importado.</p>
+<ul class="chips"><li>12 parcelas</li><li>Só abate CBS</li><li>Produto importado</li></ul>
+<span class="go">Abrir o material <i>→</i></span>
+</div></a>
+</div>
+
+<section class="video" id="video">
+<h2>Veja em vídeo: do remédio na fábrica até você</h2>
+<p>Como a CBS muda cada etapa da cadeia, antes, na transição e depois. Vídeo narrado, cerca de 3min30s.</p>
+<div class="vframe"><video controls preload="metadata" playsinline poster="video-capa.jpg" src="reforma-medicamentos.mp4" aria-label="Vídeo narrado: do remédio na fábrica até você"></video></div>
+</section>
+
+<p class="note">*Condições no próprio material. Conteúdo informativo, que não substitui a análise da contabilidade de cada empresa.</p>
+</main>
+
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img src="logo.png" alt="PharmaScience"><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+</body>
+</html>

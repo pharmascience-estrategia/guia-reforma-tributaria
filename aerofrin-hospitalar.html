@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Aerofrin na virada · Distribuidor hospitalar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--red:#e6261f;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--blue:#161f78;--green:#00a05a;--amber:#0bbcf0;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+.stripe{height:8px;background:var(--grad)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--mute);font-weight:600}
+.home{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.home:hover,.home:focus-visible{border-color:var(--navy)}
+h1,h2{color:var(--navy)}
+section{border-top:0!important;position:relative}
+section::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.dot{background:var(--grad2)!important;color:#fff!important;box-shadow:0 4px 12px rgba(22,31,120,.25)}
+.tldr{background:var(--navy)!important;position:relative;overflow:hidden;border:0}
+.tldr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+.qh{font-size:22px;color:var(--navy);margin:28px 0 10px}
+.q{position:relative;background:#fff;border-radius:18px;padding:3px;background-image:var(--grad);margin:0 0 16px;box-shadow:0 8px 24px rgba(22,31,120,.12)}
+.q p{margin:0;background:#fff;border-radius:15px;padding:22px 24px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.q strong{color:var(--cyan);white-space:nowrap}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:15px;color:var(--mute)}
+.tldr{background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px;margin:22px 0;font-size:18px}
+.tldr strong{display:block;font-size:14px;opacity:.85;margin-bottom:4px}
+section{border-top:1px solid var(--line)}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.why{border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.why strong:first-child{display:block;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmp .box{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.big{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1;margin:4px 0 6px;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+tr.tot td{border-bottom:0;font-weight:800}
+.check{padding-left:22px}.check li{list-style:none;position:relative}
+.check li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+a{color:var(--blue)}
+.lei{break-inside:avoid;font-size:13px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.lei b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kpi a{color:inherit;text-decoration:none}
+.kpi{border-radius:18px;padding:3px;background-image:var(--grad)}
+.kpi div{background:#fff;border-radius:15px;padding:20px 22px;height:100%}
+.kpi b{display:block;font-size:clamp(40px,7vw,60px);line-height:1;font-weight:800;color:var(--navy)}
+.kpi span{display:block;margin-top:8px;font-size:16px;color:var(--ink)}
+.kpi small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.rate{width:100%;margin:10px 0 4px}
+.rate td,.rate th{padding:8px 6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:6px;margin:16px 0}
+.node{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.node b{display:block;color:var(--navy);font-size:16px}
+.node span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.arrow{display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:22px}
+.code{display:inline-block;font-weight:800;color:#fff;background:var(--navy);border-radius:8px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.code.z{background:var(--green)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ben .box{margin:0}
+.ben h3{margin:0 0 6px;color:var(--navy)}
+.fine{font-size:12.5px;line-height:1.55;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.fine h3{font-size:13px;margin:0 0 6px;color:var(--ink)}
+.fine ol{margin:0;padding-left:18px}.fine li{margin-bottom:4px}
+.fine b{color:var(--ink);font-weight:600}
+.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · Aerofrin · Distribuidor hospitalar</span><a class="home" href="index.html">← Início</a></div>
+<header class="band">
+<div class="wrap">
+<span class="tag" style="background:var(--navy)">Aerofrin · sulfato de salbutamol 100mcg</span>
+<h1>Aerofrin na virada: crédito de 9,25% no estoque e até 0% de impostos*</h1>
+<p class="lead">Na virada de 2026 para 2027, o estoque de Aerofrin vira crédito. No IBS e na CBS, o Aerofrin já sai com alíquota zero*, por ser destinado ao Programa Farmácia Popular.</p>
+<p style="margin:16px 0 4px"><span class="tag" style="background:var(--green)">Para o distribuidor hospitalar</span></p>
+<div class="hero">
+<div class="kpi"><div><a href="#virada"><b>9,25%</b><span>de crédito no estoque de Aerofrin na virada</span><small>Estoque existente em 1º/01/2027, para o cliente no regime regular da CBS</small></a></div></div>
+<div class="kpi"><div><b>0%*</b><span>de impostos (IBS e CBS) na compra e na revenda do Aerofrin</span><small>Na venda a órgão público ou entidade CEBAS, zero em qualquer caso (art. 146, § 1º).</small></div></div>
+</div>
+<table class="rate">
+<tr><th>Em 2026 (ano-teste)</th><th style="text-align:right">Padrão</th><th style="text-align:right">Aerofrin hoje (200009)*</th><th style="text-align:right">Regra geral da contabilidade (200032)</th></tr>
+<tr><td>CBS</td><td class="n" style="font-weight:400">0,90%</td><td class="n">0,00%</td><td class="n" style="font-weight:400">0,36%</td></tr>
+<tr><td>IBS</td><td class="n" style="font-weight:400">0,10%</td><td class="n">0,00%</td><td class="n" style="font-weight:400">0,04%</td></tr>
+</table>
+<p class="small">*A nota da PharmaScience já sai com o 200009, porque o Aerofrin consta da lista do Farmácia Popular. A contabilidade trata o 200032 (redução de 60%) como regra nas vendas usuais e pede para conferir o 200009 com a lista oficial de alíquota zero (art. 146, § 3º), ainda não publicada. Assim que ela sair, o código será conferido. Na falta do Aerofrin na lista, a nota passa ao 200032. Para 2027, os percentuais são recalculados sobre as alíquotas do período.</p>
+<div class="why"><strong>*Por que a lista oficial importa</strong>Embora a inclusão do Programa Farmácia Popular seja garantida por lei, o ato conjunto do Ministério da Fazenda e do Comitê Gestor do IBS (CGIBS) tem o papel técnico de delimitar:<ul style="margin:8px 0"><li><strong>Apresentações comerciais (SKUs):</strong> quais apresentações de cada medicamento entram na lista, como o Aerofrin aerossol 100mcg.</li><li><strong>Critério de destinação e elenco:</strong> como se comprova a destinação ao programa e quais medicamentos compõem o elenco.</li></ul></div>
+</div>
+</header>
+<section class="band" id="virada">
+<div class="wrap">
+<h2>Tem Aerofrin em estoque na virada? Ele vira crédito*</h2>
+<div class="cmp">
+<div class="box"><span class="tag" style="background:var(--slate)">Antes</span><div class="big" style="white-space:normal;margin-top:8px">VOCÊ PAGAVA 1,1%</div><p style="margin:0 0 8px;font-weight:800;font-size:20px;color:var(--red)">Sem direito a crédito</p><p class="small" style="margin:0">A indústria repassa embutido no preço cerca de 1,1% de imposto (PIS/Cofins).</p></div>
+<div class="box"><span class="tag" style="background:var(--green)">Na virada</span><div class="big" style="white-space:normal;margin-top:8px;color:var(--green)">VOCÊ RECEBE 9,25%</div><p style="margin:0 0 8px;font-weight:800;font-size:20px;color:var(--green)">De crédito sobre o estoque</p><p class="small" style="margin:0">Sobre o estoque de Aerofrin em 1º/01/2027.</p></div>
+</div>
+<h3 class="qh">A pergunta certa…</h3>
+<p>Uma caixa de Aerofrin que custou <strong>R$ 100,00</strong> em 2026 gera <strong>R$ 9,25</strong> de crédito na virada. Na prática, ela fica com um custo ajustado de <strong>R$ 90,75</strong>.</p>
+<div class="q"><p>O <strong>custo ajustado</strong> de R$ 90,75 é maior ou menor que o custo de comprar o mesmo Aerofrin em 2027?</p></div>
+<p><strong>Menor.</strong> Em 2027, o preço cai só o 1,1% que vinha embutido. Veja a conta:</p>
+<table>
+<tr><th>A conta em uma caixa (ilustrativa)</th><th style="text-align:right">Valor</th></tr>
+<tr><td>Caixa de Aerofrin comprada em 2026</td><td class="n">R$ 100,00</td></tr>
+<tr><td>(−) Crédito presumido na virada (9,25%)</td><td class="n">− R$ 9,25</td></tr>
+<tr><td>(=) Custo ajustado da caixa do estoque</td><td class="n">R$ 90,75</td></tr>
+<tr><td>Mesma caixa comprada em 2027 (preço sem o repasse de cerca de 1,1%)</td><td class="n">≈ R$ 98,86</td></tr>
+<tr class="tot"><td>Vantagem de ter o Aerofrin em estoque na virada</td><td class="n">≈ R$ 8,11 (cerca de 8%)</td></tr>
+</table>
+<div class="tldr"><strong>Resumindo</strong>O crédito presumido de <b>9,25%</b> sobre o estoque é maior que o PIS/Cofins de cerca de <b>1,1%</b> embutido no preço, imposto que deixa de existir em 2027.</div>
+<div class="box">
+<span class="tag" style="background:var(--green)">Lista Positiva · Aerofrin</span>
+<div class="big" style="color:var(--green);white-space:normal">possível ganho de 6% a 8%</div>
+<div class="bar"><i style="width:80%;background:var(--green)"></i></div>
+<p>Na conta simples, a vantagem é de cerca de 8%. A estimativa de mercado (não está na lei) fica entre 6% e 8% porque parte dela é consumida por outros efeitos no preço, como o ICMS, e porque o crédito entra aos poucos, em 12 parcelas mensais.</p>
+</div>
+<div class="why"><strong>Onde o crédito é usado</strong>O crédito do estoque só abate CBS a pagar e não é devolvido em dinheiro. No hospitalar, a venda em licitações e a hospitais públicos sai com alíquota zero, e o Aerofrin também. O crédito é usado contra a CBS das outras vendas tributadas, como as feitas a hospitais privados. Vale simular com a contabilidade antes da virada.</div>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 381, caput e inciso II, "a" (estoque de bens sujeitos à incidência monofásica da Lei 10.147/2000, art. 1º, I, existente em 1º/01/2027); § 3º, I (9,25% sobre o valor do estoque); § 4º, I a III (apuração até 30/06/2027, 12 parcelas mensais, só compensação com CBS, vedado o ressarcimento); art. 383 (prazo de 5 anos).</p>
+</div>
+</section>
+<section class="band" id="usar"><div class="wrap"><a class="box" href="credito.html" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--line)"><h2 style="margin:0 0 6px">Como usar o crédito do estoque →</h2><p style="margin:0">Passo a passo para apurar, lançar e usar os 9,25%, com exemplo de calendário e o caso do produto importado.</p></a></div></section>
+<section class="band">
+<div class="wrap">
+<h2>O que você ganha</h2>
+<div class="ben">
+<div class="box"><h3>Compra sem IBS e CBS*</h3><p>O Aerofrin chega sem IBS e CBS na nota. Nenhum desses impostos entra no custo da caixa.</p></div>
+<div class="box"><h3>Lance mais competitivo</h3><p>Em licitações para prefeituras, estados e hospitais públicos, o preço do lance não carrega IBS e CBS.</p></div>
+<div class="box"><h3>Hospitais privados e CEBAS</h3><p>Na venda a hospitais privados, o Aerofrin também sai com alíquota zero*. Para entidades CEBAS que atendem o SUS, a alíquota é zero pelo tipo de comprador.</p></div>
+<div class="box"><h3>2026 sem recolhimento</h3><p>No ano-teste, quem cumpre as obrigações acessórias fica dispensado de recolher IBS e CBS. A nota com o código certo é o que garante isso.</p></div>
+</div>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 133 (redução de 60% para medicamentos registrados na Anvisa, com a sistemática da CMED); art. 146, caput, VII (alíquota zero para medicamentos registrados na Anvisa destinados ao Programa Farmácia Popular do Brasil ou equivalente), § 1º (alíquota zero na compra por órgão público ou entidade CEBAS) e § 3º (lista oficial a cada 120 dias), na redação da LC 227/2026; art. 348 (ano-teste de 2026).</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div>
+<h2>Como a nota funciona até o hospital e a licitação</h2>
+<div class="flow">
+<div class="node"><b>PharmaScience</b><span>vende a você</span><span><i class="code z">200009*</i></span></div>
+<div class="arrow">→</div>
+<div class="node"><b>Distribuidor hospitalar</b><span>vende a hospitais ou vence a licitação</span><span><i class="code z">0%*</i></span></div>
+<div class="arrow">→</div>
+<div class="node"><b>Hospital ou órgão público</b><span>órgão público e CEBAS compram com alíquota zero</span></div>
+</div>
+<div class="why"><strong>Ponto de atenção</strong>A nota da PharmaScience já sai com o 200009* (alíquota zero). Na venda a órgão público ou entidade CEBAS, a sua nota pode usar o 200010 (alíquota zero pelo tipo de comprador). O código da sua nota deve ser confirmado pela sua contabilidade.</div>
+</div>
+</div>
+</section>
+<section class="band" id="compromisso">
+<div class="wrap">
+<h2>Nosso compromisso na nota fiscal</h2>
+<p>Seguindo a orientação fiscal de 4 de dezembro de 2026, a PharmaScience se compromete a:</p>
+<ul class="check">
+<li><strong>Avaliar antes de cada venda a hipótese de alíquota zero do art. 146</strong>, como orientado pela contabilidade, conferindo o registro sanitário e a lista oficial vigente na data da operação.</li>
+<li><strong>Emitir o Aerofrin aerossol 100mcg com o código 200009</strong> (alíquota zero), por ser destinado ao Programa Farmácia Popular, e conferi-lo com a lista oficial assim que ela for publicada. Na falta do Aerofrin na lista, passar ao <strong>200032</strong> (redução de 60%), a regra das vendas usuais.</li>
+<li><strong>Acompanhar a lista oficial de medicamentos com alíquota zero</strong>, divulgada a cada 120 dias, e ajustar o código sempre que ela mudar.</li>
+<li><strong>Usar o código 200010 só como exceção</strong>, nas vendas diretas a órgãos públicos ou a entidades CEBAS que atendem o SUS, e sempre com a comprovação do enquadramento do comprador.</li>
+<li><strong>Classificar a venda ao distribuidor pela operação da própria PharmaScience</strong>, e não pelo destino que o distribuidor der depois ao produto.</li>
+<li><strong>Manter válido o registro de cada apresentação do Aerofrin na Anvisa</strong> e conferir isso no cadastro do produto.</li>
+<li><strong>Cumprir a sistemática da CMED</strong>, condição exigida por lei para a redução de 60%, enquanto ela for aplicada.</li>
+<li><strong>Não definir o benefício só pelo NCM, pelo CEST ou pela lista positiva</strong>: a classificação considera o registro, a destinação, a CMED e o comprador.</li>
+<li><strong>Aplicar os percentuais certos de cada ano</strong>: em 2026, CBS de 0,36% e IBS de 0,04% com o 200032, e 0% com o 200009 ou o 200010, cumprindo as obrigações acessórias do ano-teste. Para 2027, recalcular sobre as alíquotas do período.</li>
+</ul>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 133, caput e § 2º (redução de 60% e exigência da sistemática CMED ou de compromisso de ajustamento de conduta); art. 146, caput, VII, e §§ 1º e 3º (alíquota zero e lista oficial a cada 120 dias); art. 348 (ano-teste de 2026), com alterações da LC 227/2026.</p>
+</div>
+</section>
+<section class="band" id="condicoes">
+<div class="wrap">
+<div class="fine">
+<h3>*Condições</h3>
+<ol>
+<li><b>Na nota da PharmaScience ao distribuidor:</b> CST <b>200</b> e cClassTrib <b>200009</b> (alíquota zero de IBS e CBS, art. 146, VII, da LC 214/2025), a ser conferido com a lista oficial assim que publicada; na falta do Aerofrin na lista, cClassTrib <b>200032</b> (redução de 60%, art. 133); NCM <b>3004.90.39</b>; CEST <b>13.003.00</b>.</li>
+<li>Vale para o <b>Aerofrin aerossol 100mcg/dose</b> (registro Anvisa 1171700090054, código de barras 7898014561333). Ele consta da lista de medicamentos do Programa Farmácia Popular do Brasil do Ministério da Saúde (atualizada em 22/10/2025), base para a alíquota zero do art. 146, VII, que depende também da lista oficial do item 3.</li>
+<li>A lista de medicamentos com alíquota zero será divulgada por ato conjunto do Ministério da Fazenda e do Comitê Gestor do IBS, ouvido o Ministério da Saúde, a cada 120 dias (art. 146, § 3º). Embora a inclusão do Programa Farmácia Popular seja garantida por lei, esse ato tem o papel técnico de delimitar as apresentações comerciais (SKUs), o critério de destinação e o elenco. Na falta do Aerofrin na lista publicada, aplica-se a redução de 60% (cClassTrib 200032, art. 133), condicionada ao registro na Anvisa e à sistemática da CMED.</li>
+<li>Na revenda, o código da nota do distribuidor (200009, pela destinação do produto; 200032, na falta do Aerofrin na lista oficial; ou 200010 na venda a órgão público ou entidade CEBAS, com comprovação do comprador) deve ser confirmado pela contabilidade do distribuidor.</li>
+<li>NCM, CEST e lista positiva, isoladamente, não definem o benefício.</li>
+<li>Nesta página, “0% de impostos” se refere ao <b>IBS e à CBS</b>. O ICMS segue as regras atuais durante a transição, que vai até 2032.</li>
+<li>Os percentuais de 2026 são do ano-teste; a dispensa de recolhimento vale para quem cumpre as obrigações acessórias.</li>
+<li><b>Crédito do estoque na virada:</b> só para o cliente no regime regular da CBS em 2027 (empresas do Simples Nacional, em regra, não estão); vale para o estoque de Aerofrin existente em 1º/01/2027, comprado de empresa no Brasil para revenda; deve ser apurado e lançado até <b>30/06/2027</b>; é usado em <b>12 parcelas mensais</b>; só abate CBS, sem ressarcimento em dinheiro; validade de 5 anos.</li>
+<li>O crédito do estoque vale para o Aerofrin comprado <b>diretamente da PharmaScience</b>, importadora do produto, que sai com PIS/Cofins monofásico destacado na nota (CST 02). Para o distribuidor, trata-se de bem adquirido no País (art. 381, § 3º, I). A lei veda o crédito para bens adquiridos com alíquota zero, isenção ou suspensão de PIS/Cofins (art. 381, § 1º, II): por isso, o Aerofrin comprado de outro distribuidor, que revende com alíquota zero de PIS/Cofins, não gera o crédito.</li>
+<li>Com redução de 60% ou alíquota zero de IBS e CBS, o Aerofrin mantém o direito ao crédito do estoque, que é usado contra a CBS a pagar.</li>
+<li>O ganho de 6% a 8% da Lista Positiva é estimativa de mercado, não está na lei, e considera a queda de preço prevista pela CMED para a Lista Positiva (cerca de 1,2%). Os valores dos exemplos são ilustrativos.</li>
+<li>Conteúdo informativo, com base na orientação fiscal de 4 de dezembro de 2026. Não substitui a análise da contabilidade de cada empresa.</li>
+</ol>
+</div>
+<p class="lei"><b>Referências:</b> LC 214/2025, arts. 133, 146, 348, 381 e 383, com alterações da LC 227/2026 (<a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">planalto.gov.br</a>); Lei 10.147/2000; lista de medicamentos do Programa Farmácia Popular do Brasil, outubro/2025 (<a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/codigos-de-barras/2025/lista-de-medicamentos-pfpb-ean-outubro-2025.pdf">gov.br/saude</a>); tabela cClassTrib (<a href="https://dfe-portal.svrs.rs.gov.br/CFF/ClassificacaoTributariaNcm">dfe-portal.svrs.rs.gov.br</a>).</p>
+</div>
+</section>
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img alt="PharmaScience" src="logo.png"/><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+</body>
+</html>
