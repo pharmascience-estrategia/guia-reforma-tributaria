@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estoque de medicamentos 2026→2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: explicativo, calmo, direto — para quem não é tributarista
+   IDEA: mapa de metrô — uma linha que leva o estoque da estação 2026 à estação 2027
+   PICTURE: linha grossa com duas estações e a "baldeação" do crédito de 9,25%
+   COLOUR and TYPE: identidade PharmaScience — fundo branco, azul-marinho #161f78, faixas no degradê ciano→ardósia do contorno da logo; Figtree
+   LAYOUT: barra da marca com logo, resumo em uma frase, diagrama, passos numerados em coluna única */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--red:#e6261f;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--blue:#161f78;--green:#00a05a;--amber:#0bbcf0;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+.stripe{height:8px;background:var(--grad)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--mute);font-weight:600}
+h1,h2{color:var(--navy)}
+section{border-top:0!important;position:relative}
+section::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.dot{background:var(--grad2)!important;color:#fff!important;box-shadow:0 4px 12px rgba(22,31,120,.25)}
+.tldr{background:var(--navy)!important;position:relative;overflow:hidden;border:0}
+.tldr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+.qh{font-size:22px;color:var(--navy);margin:28px 0 10px}
+.q{position:relative;background:#fff;border-radius:18px;padding:3px;background-image:var(--grad);margin:0 0 16px;box-shadow:0 8px 24px rgba(22,31,120,.12)}
+.q p{margin:0;background:#fff;border-radius:15px;padding:22px 24px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.q strong{color:var(--cyan);white-space:nowrap}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:15px;color:var(--mute)}
+.tldr{background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px;margin:22px 0;font-size:18px}
+.tldr strong{display:block;font-size:14px;opacity:.85;margin-bottom:4px}
+.tldr b{font-weight:800}
+.metro{margin:24px 0 8px}
+.metro svg{width:100%;height:auto;display:block}
+.metro text{font-family:Figtree,sans-serif;fill:var(--ink)}
+.metro .sub{fill:var(--mute);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.nav a:hover,.nav a:focus-visible{border-color:var(--blue);outline:none}
+section{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.why{border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.why strong:first-child{display:block;margin-bottom:4px}
+.obs{border:1px dashed #b9c1d9;border-left:4px solid var(--navy);background:#fff;border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0;font-size:15.5px;line-height:1.55}
+.obs strong:first-child{display:block;color:var(--navy);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.obs p{margin:0 0 6px}.obs p:last-child{margin:0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmp .box{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.big{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1;margin:4px 0 6px;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+tr.tot td{border-bottom:0;font-weight:800}
+dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:2px 0 0}
+.check{padding-left:22px}.check li{list-style:none;position:relative}
+.check li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+a{color:var(--blue)}
+.lei{font-size:13px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.lei b{color:var(--ink);font-weight:600}
+.alert{border-left:4px solid var(--red);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.alert ol{margin:6px 0 0;padding-left:20px}
+html{scroll-padding-top:24px}
+.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar span,.avatar img{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--navy);font-weight:800;font-size:24px;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:8px}.metro .sub{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.metro .run{stroke-dasharray:12 14;animation:run 2.4s linear infinite}@keyframes run{to{stroke-dashoffset:-52}}}
+.home{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.home:hover,.home:focus-visible{border-color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="brand"><img src="logo.png" alt="PharmaScience"><span>Reforma Tributária · Medicamentos</span><a class="home" href="index.html">← Início</a></div>
+
+<header class="band">
+<div class="wrap">
+<h1>Reforma Tributária: o que acontece com o estoque de medicamentos de 2026 para 2027</h1>
+<p class="lead">Explicação simples, para quem não é especialista em impostos. As referências legais aparecem em letras miúdas ao fim de cada bloco.</p>
+
+<div class="tldr"><strong>Em uma frase</strong>Em 2027, a tributação dos medicamentos muda. As empresas do regime regular da CBS poderão apropriar, até 30/06/2027, crédito presumido de 9,25% sobre os estoques nacionais elegíveis de 31/12/2026, com regras próprias para os importados. O crédito é usado em 12 parcelas mensais, só para abater CBS. <b>Os possíveis ganhos ou perdas de competitividade devem ser avaliados por produto (SKU) e somados no portfólio</b>, para orientar as decisões comerciais e preservar as margens.</div>
+
+<div class="metro" aria-label="Diagrama: o estoque sai de 2026, ganha crédito de 9,25% de CBS e chega em 2027">
+<svg viewBox="0 0 800 220" role="img">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0bbcf0"/><stop offset=".5" stop-color="#3a4470"/><stop offset="1" stop-color="#0bbcf0"/></linearGradient></defs>
+  <line x1="70" y1="110" x2="730" y2="110" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+  <line class="run" x1="70" y1="110" x2="730" y2="110" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="70" cy="110" r="26" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>
+  <circle cx="400" cy="110" r="20" fill="var(--bg)" stroke="var(--amber)" stroke-width="7"/>
+  <circle cx="730" cy="110" r="26" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>
+  <text x="70" y="62" text-anchor="middle" font-size="26" font-weight="800">2026</text>
+  <text x="70" y="170" text-anchor="middle" class="sub">imposto cobrado</text>
+  <text x="70" y="192" text-anchor="middle" class="sub">só na fábrica</text>
+  <text x="400" y="62" text-anchor="middle" font-size="24" font-weight="800">+9,25%</text>
+  <text x="400" y="170" text-anchor="middle" class="sub">crédito sobre</text>
+  <text x="400" y="192" text-anchor="middle" class="sub">o estoque elegível</text>
+  <text x="730" y="62" text-anchor="middle" font-size="26" font-weight="800">2027</text>
+  <text x="730" y="170" text-anchor="middle" class="sub">imposto em todas</text>
+  <text x="730" y="192" text-anchor="middle" class="sub">as etapas (CBS/IBS)</text>
+</svg>
+</div>
+
+<nav class="nav" aria-label="Seções">
+<a href="#glossario">Termos</a><a href="#mudanca">1. O que muda</a><a href="#estoque">2. Estoque</a><a href="#credito">3. Crédito</a><a href="#pergunta">4. Competitividade</a><a href="#impacto">5. Ganha ou perde</a><a href="#fazer">6. O que fazer</a><a href="#preco">7. Preço CMED</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="glossario">
+<div class="wrap">
+<h2>Conhecendo os termos da nova realidade tributária</h2>
+<dl>
+<dt>CBS – Contribuição sobre Bens e Serviços</dt><dd>Novo tributo federal sobre consumo. Substitui o PIS/Cofins.</dd>
+<dt>IBS – Imposto sobre Bens e Serviços</dt><dd>Novo tributo sobre consumo de estados e municípios. Vai substituir o ICMS e o ISS aos poucos. <em>O IBS não é tratado neste material.</em></dd>
+<dt>Monofásico</dt><dd>Regime atual dos remédios: o PIS/Cofins é cobrado uma vez só, na fábrica. Distribuidor e farmácia não pagam de novo.</dd>
+<dt>Débito e crédito no regime novo</dt><dd>Na nova forma de tributar, cada empresa da cadeia paga imposto sobre o que vende, mas desconta o imposto que já veio embutido no que comprou.</dd>
+<dt>Lista Positiva e Lista Negativa</dt><dd>Dois grupos de medicamentos com tratamento diferente de PIS/Cofins. Na Positiva, o imposto embutido é de cerca de 1,2%; na Negativa, de cerca de 12%. O percentual de cada produto deve ser analisado pelo seu <strong>NCM (Nomenclatura Comum do Mercosul)</strong>.</dd>
+<dt>CMED – Câmara de Regulação do Mercado de Medicamentos, e PF – Preço Fábrica</dt><dd>A CMED é o órgão que define o preço máximo dos remédios. O Preço Fábrica é o teto pelo qual a indústria pode vender.</dd>
+<dt>Crédito presumido sobre o estoque de 31/12/2026</dt><dd>Mecanismo legal que permite apropriar créditos de CBS sobre o saldo do estoque em 31/12/2026 tributado pelo PIS/Cofins, nas sistemáticas monofásica, cumulativa e não cumulativa. Não vale para produtos com alíquota zero de PIS/Cofins.</dd>
+<dt>SKU – <em>Stock Keeping Unit</em> (Unidade de Manutenção de Estoque)</dt><dd>Cada item individual do portfólio, com suas características e peculiaridades. Por exemplo, um remédio numa dosagem e embalagem específicas.</dd>
+<dt>ST – Substituição tributária</dt><dd>Quando o ICMS de toda a cadeia é cobrado antecipadamente de uma empresa só.</dd>
+</dl>
+</div>
+</section>
+
+<section class="band" id="mudanca">
+<div class="wrap step">
+<div class="dot">1</div>
+<div>
+<h2>O que muda: o imposto deixa de ser cobrado só na fábrica</h2>
+<p><strong>Hoje (2026):</strong> a indústria paga todo o PIS/Cofins do remédio. Esse imposto já vem "embutido" no preço que a farmácia paga.</p>
+<p><strong>A partir de 2027:</strong> entra a CBS, no modelo de débito e crédito. O estoque comprado em 2026 tem o PIS/Cofins embutido no custo e, quando for vendido em 2027, paga CBS.</p>
+<div class="why"><strong>Por que isso importa?</strong>Sem uma regra de transição, o imposto seria pago duas vezes. Por isso a lei criou o crédito presumido sobre o estoque de 31/12/2026 (bloco 3). Ele ajuda principalmente quem estava no regime cumulativo do PIS/Cofins e não pôde tomar crédito na compra.</div>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 18, I (alíquota de referência da CBS de 2027 a 2035, fixada por resolução do Senado). Art. 408, § 1º (redação da LC 227/2026): fato ocorrido até 31/12/2026 paga PIS/Cofins, não CBS; § 3º: vendas até 31/12/2026 recebidas depois pagam PIS/Cofins no recebimento, sem CBS. Art. 378: créditos de PIS/Cofins não usados até a extinção continuam válidos e podem abater a CBS. Monofasia atual dos medicamentos: Lei 10.147/2000, art. 1º, I (indústria/importador) — citada no art. 381, II, "a", da LC 214.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="estoque">
+<div class="wrap step">
+<div class="dot">2</div>
+<div>
+<h2>Estoque antigo, tributação nova: quem absorve a diferença?</h2>
+<p>Farmácias, redes e distribuidores poderão começar 2027 com medicamentos comprados na tributação anterior, enquanto os novos preços de mercado poderão ser menores.</p>
+<p><strong>Na prática:</strong> o crédito presumido sobre o estoque de 31/12/2026 serve para preservar a não cumulatividade e reduzir a distorção que ficou no custo do estoque, protegendo o preço de venda e as margens.</p>
+<p class="lei"><b>Base legal:</b> a LC 214/2025 não prevê ressarcimento de estoque pela indústria ao canal. O mecanismo legal para o estoque é o crédito presumido do art. 381 (próximo bloco). Qualquer compensação da indústria é acordo comercial.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="credito">
+<div class="wrap step">
+<div class="dot">3</div>
+<div>
+<h2>A solução prevista em lei: crédito presumido de CBS de 9,25% sobre os estoques elegíveis em 31/12/2026</h2>
+<p>A lei dá um <strong>crédito presumido de CBS de 9,25%</strong> sobre o custo do estoque de remédios monofásicos (das duas listas) que passar de 2026 para 2027. Ele abate a CBS a pagar: na prática, o estoque fica 9,25% mais barato.</p>
+
+<div class="alert"><strong>Regras da lei que merecem atenção</strong>
+<ol>
+<li><strong>Não depende do fornecedor:</strong> o crédito sobre os estoques de 31/12/2026 não depende, por si só, do regime tributário dos fornecedores. O que conta é o enquadramento tributário da empresa que comprou, o tratamento fiscal das mercadorias e os demais requisitos da lei.</li>
+<li><strong>Prazo limitado para apropriação:</strong> o crédito deve ser apurado e apropriado até <strong>30/06/2027</strong>.</li>
+<li><strong>Aproveitamento parcelado:</strong> o crédito é usado em <strong>12 parcelas mensais, iguais e sucessivas</strong>, a partir do mês seguinte ao da apropriação.</li>
+<li><strong>Uso exclusivo na CBS:</strong> o crédito só pode abater CBS. Não pode ser usado para outros tributos nem devolvido em dinheiro.</li>
+<li><strong>Prazo de uso:</strong> o direito de usar o crédito prescreve em <strong>5 anos</strong>, contados do primeiro dia do mês seguinte ao da apropriação.</li>
+<li><strong>Bens elegíveis:</strong> só bens materiais novos, comprados de empresas no Brasil ou importados, para revenda ou para produzir bens para venda. Ficam de fora o ativo imobilizado, os imóveis e os bens de uso ou consumo pessoal.</li>
+<li><strong>Restrições:</strong> a lei exclui, em regra, os produtos comprados com alíquota zero, isenção, suspensão ou não incidência de PIS/Cofins. Recomenda-se analisar cada produto (SKU), observando as regras próprias dos produtos monofásicos.</li>
+<li><strong>Importados têm critério próprio:</strong> nas importações feitas diretamente pela empresa, o crédito é o valor do PIS/Pasep-Importação e da Cofins-Importação efetivamente pago, <strong>sem</strong> o percentual de 9,25%.</li>
+<li><strong>Comprovação e valoração do estoque:</strong> a empresa deve fazer o inventário em 31/12/2026, valorar as mercadorias pelo custo de aquisição, manter documentação fiscal idônea e montar memória de cálculo por produto (SKU), separando as compras nacionais das importadas.</li>
+</ol>
+</div>
+<p class="lei"><b>Base legal das regras:</b> Decreto nº 12.955/2026 (regulamento da CBS), arts. 606, 608, 609 e 610, com a redação do Decreto nº 13.194/2026.</p>
+
+<h3>Exemplo simples (números ilustrativos)</h3>
+<div class="box">
+<table>
+<tr><th>Passo</th><th style="text-align:right">Valor</th></tr>
+<tr><td>Custo de um remédio comprado em 2026 (já com descontos e ICMS ajustado)</td><td class="n">R$ 100,00</td></tr>
+<tr><td>Crédito presumido de CBS (9,25%)</td><td class="n">− R$ 9,25</td></tr>
+<tr class="tot"><td>Custo ajustado desse estoque em 2027</td><td class="n">R$ 90,75</td></tr>
+</table>
+</div>
+<p class="small">O crédito de R$ 9,25 é aproveitado em 12 parcelas de cerca de R$ 0,77 por mês — não no dia 1º de janeiro.</p>
+
+<h3>Exemplo: produto importado pela indústria, em estoque no cliente</h3>
+<p>Uma indústria importa um broncodilatador pronto e paga o PIS/Cofins-Importação no desembaraço. Depois vende o produto para uma distribuidora no Brasil. Em 31/12/2026, a distribuidora ainda tem <strong>1.000 caixas</strong> em estoque, compradas a <strong>R$ 100,00</strong> cada.</p>
+<div class="box">
+<table>
+<tr><th>Quem tem o estoque</th><th>Regra do crédito</th><th style="text-align:right">Crédito</th></tr>
+<tr><td><strong>Distribuidora (cliente)</strong><br><span class="small">comprou de empresa no Brasil</span></td><td>9,25% sobre o valor do estoque<br><span class="small">R$ 100.000 × 9,25%</span></td><td class="n">R$ 9.250,00</td></tr>
+<tr><td><strong>Indústria importadora</strong><br><span class="small">se ainda tivesse caixas em estoque</span></td><td>PIS/Cofins-Importação efetivamente pago nas caixas em estoque, sem o adicional de Cofins-Importação</td><td class="n">valor pago</td></tr>
+</table>
+</div>
+<div class="why"><strong>O ponto-chave</strong>A regra de "importado" vale só para quem fez a importação. Para a distribuidora, o produto foi <strong>comprado no Brasil</strong>, mesmo tendo origem estrangeira. Por isso ela usa os 9,25%. Os R$ 9.250 entram em 12 parcelas de cerca de R$ 770,83 por mês.</div>
+<p class="small">Números ilustrativos. Atenção: como a venda da indústria para a distribuidora hoje sai com alíquota zero de PIS/Cofins (regime monofásico), confirme com o contador a leitura do art. 381, § 1º, II, para o seu caso.</p>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 381, caput (contribuinte do regime regular da CBS; estoque de bens materiais existente em 1º/01/2027) e inciso II, "a" (bens sujeitos à incidência monofásica da Lei 10.147/2000, art. 1º, I). § 1º, I a IV (bens novos, de PJ no País ou importados, para revenda ou produção; vedado para alíquota zero, isenção, suspensão ou não incidência; para uso e consumo pessoal — art. 57; e para imobilizado e imóveis). § 2º (ato do Poder Executivo disciplinará a verificação do estoque). § 3º, I (9,25% sobre o valor do estoque de bens adquiridos no País) e II (importados: PIS/Cofins-Importação efetivamente pagos, sem o adicional do § 21 do art. 8º da Lei 10.865/2004). § 4º, I (apuração e apropriação até o último dia de junho de 2027), II (12 parcelas mensais iguais e sucessivas) e III (só compensação com CBS; vedados outros tributos e ressarcimento). Art. 382 (preferência desses créditos na compensação). Art. 383 (direito extinto 5 anos após o último dia do período de apropriação).</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="pergunta">
+<div class="wrap step">
+<div class="dot">4</div>
+<div>
+<h2>Após o crédito presumido, qual estoque será mais competitivo?</h2>
+<h3 class="qh">A pergunta certa após a solução do Estado é…</h3>
+<div class="q"><p>O <strong>custo ajustado</strong> do medicamento comprado em 2026 será maior ou menor que o custo de comprar o mesmo medicamento em 2027?</p></div>
+<p>No exemplo anterior, o custo ajustado é de <strong>R$ 90,75</strong>. A resposta depende do enquadramento tributário do medicamento e da lista a que ele pertence — veja a seguir.</p>
+<div class="why"><strong>O que realmente interessa</strong>Para farmácias, redes e distribuidoras, a discussão é sobre <strong>custo de aquisição, formação do preço de venda, margem de lucratividade e competitividade</strong>.</div>
+<p class="small">Usamos "custo ajustado", e não "custo real", porque o crédito é aproveitado em 12 parcelas mensais e não representa uma recuperação financeira imediata.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="impacto">
+<div class="wrap step">
+<div class="dot">5</div>
+<div>
+<h2>Quem ganha e quem perde</h2>
+<div class="cmp">
+<div class="box">
+<span class="tag" style="background:var(--red)">Lista Negativa</span>
+<div class="big" style="color:var(--red)">perde 2% a 3%</div>
+<div class="bar"><i style="width:30%;background:var(--red)"></i></div>
+<p class="small"><strong>Possível perda de competitividade.</strong> A tributação monofásica de cerca de 12% pode não ser compensada por inteiro pelo crédito presumido de 9,25%, quando aplicável. O estoque comprado em 2026 pode ficar com custo maior que o das novas compras em 2027.</p>
+</div>
+<div class="box">
+<span class="tag" style="background:var(--green)">Lista Positiva</span>
+<div class="big" style="color:var(--green)">ganha 6% a 8%</div>
+<div class="bar"><i style="width:80%;background:var(--green)"></i></div>
+<p class="small"><strong>Possível ganho de competitividade.</strong> O crédito presumido de 9,25%, quando aplicável, pode superar o imposto antigo que ficou no custo do medicamento. O estoque comprado em 2026 ganha vantagem econômica sobre as novas compras em 2027.</p>
+</div>
+</div>
+<div class="why"><strong>O impacto final deve ser avaliado em todo o portfólio</strong>Para cada SKU, multiplique a diferença entre o custo ajustado do estoque de 2026 (com o crédito presumido, quando aplicável) e o custo estimado de compra em 2027 pela quantidade em estoque. Depois, some os resultados.</div>
+<div class="obs"><strong>Observação</strong>O <strong>Projeto de Lei Complementar nº 274/2026</strong>, apresentado em 27/10/2026, propõe elevar de 9,25% para 12% o crédito presumido sobre os estoques de determinados medicamentos monofásicos, justamente para reduzir essa distorção. É só uma proposta: não deve ser tratado como benefício em vigor até ser aprovado.</div>
+<p class="lei"><b>Base legal:</b> a lei fixa apenas o crédito de 9,25% (art. 381, § 3º, I). Os ganhos e perdas por lista são estimativas de mercado, não estão na lei. As cargas de cerca de 12% (Lista Negativa) e 1,2% (Lista Positiva) vêm do regime da Lei 10.147/2000, que deixa de valer com a extinção do PIS/Cofins.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="fazer">
+<div class="wrap step">
+<div class="dot">6</div>
+<div>
+<h2>O que fazer na prática</h2>
+<ul class="check">
+<li><strong>Analisar todo o portfólio (mix):</strong> avaliar o impacto de cada medicamento e somar os resultados. Ganhos na Lista Positiva podem compensar perdas na Lista Negativa.</li>
+<li><strong>Calcular o impacto por SKU:</strong> usar dados reais e projeções fundamentadas, considerando o estado, o Preço Fábrica de 2026 e 2027, repasses, descontos comerciais, ICMS, ICMS-ST, CBS, IBS e o crédito presumido, quando aplicável.</li>
+<li><strong>Usar uma ferramenta de cálculo auditável:</strong> garantir a rastreabilidade das informações, a transparência dos critérios e a confiabilidade dos resultados apresentados à indústria, aos distribuidores e às farmácias.</li>
+<li><strong>Negociar com base no impacto líquido:</strong> usar o resultado somado para fundamentar eventuais compensações comerciais com a indústria, considerando as perdas econômicas efetivamente identificadas.</li>
+<li><strong>Fazer e documentar o inventário</strong> de 31/12/2026 e apropriar o crédito até 30/06/2027.</li>
+<li><strong>Planejar o fluxo de caixa:</strong> o crédito entra aos poucos, em 12 parcelas, e só abate CBS.</li>
+</ul>
+<p class="lei"><b>Resumo da base legal:</b> LC 214/2025 (com alterações da LC 227/2026) — art. 12, § 2º, V; art. 18, I; art. 133; art. 146; art. 378; art. 381 (caput, II "a", §§ 1º a 4º); art. 382; art. 383; art. 408, §§ 1º e 3º. Lei 10.147/2000, art. 1º, I. Decreto nº 12.955/2026, arts. 606, 608, 609 e 610 (redação do Decreto nº 13.194/2026). Esta página é informativa e não substitui orientação de contador ou advogado tributarista.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="preco">
+<div class="wrap step">
+<div class="dot">7</div>
+<div>
+<h2>A revisão dos preços máximos dos medicamentos em 2027</h2>
+<p>Com a extinção do PIS/Cofins, a CMED deverá revisar o Preço Fábrica (PF) e o Preço Máximo ao Consumidor (PMC), adequando-os à nova estrutura tributária.</p>
+<ul>
+<li><strong>Lista Negativa:</strong> a retirada da tributação monofásica de cerca de 12% <strong>poderá</strong> trazer uma redução maior do Preço Fábrica.</li>
+<li><strong>Lista Positiva:</strong> a retirada da tributação de cerca de 1,2%, que resulta da redução dos benefícios fiscais em 2026, <strong>poderá</strong> trazer uma redução menor do Preço Fábrica.</li>
+<li><strong>Lista Neutra:</strong> o impacto vai depender da tributação anterior e do novo enquadramento tributário de cada medicamento.</li>
+</ul>
+<div class="obs"><strong>Observação</strong><p>A queda do Preço Fábrica não deve ser exatamente de 12% ou de 1,2%, nem chegar inteira ao custo de aquisição ou ao preço ao consumidor, por causa da CBS, do IBS e dos reflexos no ICMS.</p><p>A CMED já divulgou estudos e planilhas sobre a proposta de formação dos preços para 2027. Nas fontes consultadas, porém, a metodologia definitiva ainda aguardava formalização por resolução.</p></div>
+<p class="lei"><b>Base legal:</b> o recálculo do Preço Fábrica é feito pela CMED e não está na LC 214. A inclusão da CBS na base do ICMS depende das regras do ICMS — a LC 214 trata do inverso: art. 12, § 2º, V, tira ICMS, ISS, PIS e Cofins da base da CBS/IBS de 2026 a 2032. Alíquotas dos medicamentos em 2027: art. 133 (redução de 60% da CBS/IBS para medicamentos registrados na Anvisa ou manipulados) e art. 146, redação da LC 227/2026 (alíquota zero para linhas de cuidado específicas, Farmácia Popular, órgãos públicos, entidades CEBAS que atendem o SUS, soros e vacinas). O antigo Anexo XIV (lista fixa de alíquota zero) foi revogado pela LC 227/2026.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="referencias">
+<div class="wrap">
+<h2>Referências</h2>
+<ul class="small">
+<li>Lei Complementar nº 214/2025, com as alterações da Lei Complementar nº 227/2026 — <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">planalto.gov.br</a></li>
+<li>Lei nº 10.147/2000 (regime monofásico de PIS/Cofins dos medicamentos) — <a href="https://www.planalto.gov.br/ccivil_03/leis/l10147.htm">planalto.gov.br</a></li>
+<li>Decreto nº 12.955/2026 (regulamento da CBS) — <a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm">planalto.gov.br</a></li>
+<li>Decreto nº 13.194/2026 (altera o Decreto nº 12.955/2026) — <a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm">planalto.gov.br</a></li>
+<li>SimTax — Reforma Tributária e Medicamentos: Estoque 2026 para 2027 (out/2026) — <a href="https://simtax.com.br/reforma-tributaria-medicamentos-estoque-2026-2027/">simtax.com.br</a></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img src="logo.png" alt="PharmaScience"><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerofrin · Como usar o crédito do estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--red:#e6261f;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--blue:#161f78;--green:#00a05a;--amber:#0bbcf0;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+.stripe{height:8px;background:var(--grad)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--mute);font-weight:600}
+.home{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.home:hover,.home:focus-visible{border-color:var(--navy)}
+h1,h2{color:var(--navy)}
+section{border-top:0!important;position:relative}
+section::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.dot{background:var(--grad2)!important;color:#fff!important;box-shadow:0 4px 12px rgba(22,31,120,.25)}
+.tldr{background:var(--navy)!important;position:relative;overflow:hidden;border:0}
+.tldr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+.qh{font-size:22px;color:var(--navy);margin:28px 0 10px}
+.q{position:relative;background:#fff;border-radius:18px;padding:3px;background-image:var(--grad);margin:0 0 16px;box-shadow:0 8px 24px rgba(22,31,120,.12)}
+.q p{margin:0;background:#fff;border-radius:15px;padding:22px 24px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.q strong{color:var(--cyan);white-space:nowrap}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:15px;color:var(--mute)}
+.tldr{background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px;margin:22px 0;font-size:18px}
+.tldr strong{display:block;font-size:14px;opacity:.85;margin-bottom:4px}
+section{border-top:1px solid var(--line)}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.why{border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.why strong:first-child{display:block;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmp .box{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.big{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1;margin:4px 0 6px;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+tr.tot td{border-bottom:0;font-weight:800}
+.check{padding-left:22px}.check li{list-style:none;position:relative}
+.check li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+a{color:var(--blue)}
+.lei{break-inside:avoid;font-size:13px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.lei b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kpi a{color:inherit;text-decoration:none}
+.kpi{border-radius:18px;padding:3px;background-image:var(--grad)}
+.kpi div{background:#fff;border-radius:15px;padding:20px 22px;height:100%}
+.kpi b{display:block;font-size:clamp(40px,7vw,60px);line-height:1;font-weight:800;color:var(--navy)}
+.kpi span{display:block;margin-top:8px;font-size:16px;color:var(--ink)}
+.kpi small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.rate{width:100%;margin:10px 0 4px}
+.rate td,.rate th{padding:8px 6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:6px;margin:16px 0}
+.node{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.node b{display:block;color:var(--navy);font-size:16px}
+.node span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.arrow{display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:22px}
+.code{display:inline-block;font-weight:800;color:#fff;background:var(--navy);border-radius:8px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.code.z{background:var(--green)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ben .box{margin:0}
+.ben h3{margin:0 0 6px;color:var(--navy)}
+.fine{font-size:12.5px;line-height:1.55;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.fine h3{font-size:13px;margin:0 0 6px;color:var(--ink)}
+.fine ol{margin:0;padding-left:18px}.fine li{margin-bottom:4px}
+.fine b{color:var(--ink);font-weight:600}
+.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · Aerofrin · Crédito do estoque</span><a class="home" href="index.html">← Início</a></div>
+<header class="band">
+<div class="wrap">
+<span class="tag" style="background:var(--navy)">Aerofrin · sulfato de salbutamol 100mcg</span>
+<h1>Como usar o crédito de 9,25% do estoque de Aerofrin</h1>
+<p class="lead">Na virada de 2026 para 2027, o Aerofrin que estiver no seu estoque vira crédito presumido de CBS. Veja, passo a passo, como apurar, lançar e usar esse crédito.</p>
+<div class="hero">
+<div class="kpi"><div><b>9,25%</b><span>de crédito sobre o estoque de Aerofrin</span><small>Estoque existente em 1º/01/2027, para quem está no regime regular da CBS</small></div></div>
+<div class="kpi"><div><b>30/06</b><span>prazo para lançar o crédito em 2027</span><small>Depois, uso em 12 parcelas mensais, só para abater CBS</small></div></div>
+</div>
+</div>
+</header>
+<section class="band" id="usar">
+<div class="wrap">
+<h2>Passo a passo</h2>
+<ol>
+<li><strong>Faça o inventário de 1º/01/2027.</strong> Levante o Aerofrin em estoque pelo valor de custo e guarde as notas de compra. O governo ainda vai definir a forma de comprovar o estoque (inventário, valoração ou outro método).</li>
+<li><strong>Calcule 9,25% sobre o valor desse estoque.</strong> Esse é o crédito presumido de CBS.</li>
+<li><strong>Lance o crédito na apuração da CBS até 30 de junho de 2027.</strong> Depois desse prazo, o direito é perdido.</li>
+<li><strong>Use em 12 parcelas mensais iguais</strong>, a partir do mês seguinte ao lançamento, abatendo a CBS a pagar sobre as vendas.</li>
+<li><strong>Só abate CBS.</strong> O crédito não paga IBS nem outros tributos e não é devolvido em dinheiro. O prazo para usar é de 5 anos.</li>
+</ol>
+<table>
+<tr><th>Exemplo de calendário (ilustrativo)</th><th style="text-align:right">Valor</th></tr>
+<tr><td>Estoque de Aerofrin em 1º/01/2027</td><td class="n">R$ 50.000,00</td></tr>
+<tr><td>Crédito lançado em março/2027 (9,25%)</td><td class="n">R$ 4.625,00</td></tr>
+<tr><td>Abatimento da CBS de abril/2027 a março/2028 (12 parcelas)</td><td class="n">≈ R$ 385,42/mês</td></tr>
+</table>
+<h3>Perguntas frequentes</h3>
+<div class="box"><h3 style="margin-top:0">“E se eu comprar o produto importado, não tenho o crédito?”</h3>
+<p>Tem, mas a conta muda conforme quem fez a importação:</p>
+<ul>
+<li><strong>Comprou de uma empresa no Brasil</strong>, mesmo que o produto tenha vindo de fora: para você, ele foi adquirido no País. O crédito é de <strong>9,25%</strong> sobre o valor do estoque. É o caso do Aerofrin: ele é importado pela PharmaScience e vendido a você aqui no Brasil, com o PIS/Cofins monofásico já recolhido pela importadora.</li>
+<li><strong>Você mesmo importou</strong>: o crédito não é de 9,25%. Ele é igual ao <strong>PIS/Cofins-Importação efetivamente pago</strong> na importação desses itens, sem o adicional da Cofins-Importação.</li>
+</ul>
+<p class="small">Nos dois casos, vale só para bens novos, para revenda, existentes em 1º/01/2027, e para quem estiver no regime regular da CBS.</p>
+</div>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 381, § 1º, I (bens novos adquiridos de pessoa jurídica no País ou importados, para revenda); § 2º (ato do Poder Executivo disciplinará a verificação do estoque); § 3º, I (adquiridos no País: 9,25% sobre o valor do estoque) e II (importados: PIS/Pasep-Importação e Cofins-Importação efetivamente pagos, vedado o crédito sobre o adicional do § 21 do art. 8º da Lei 10.865/2004); § 4º, I a III (até 30/06/2027; 12 parcelas; só compensação com CBS, vedado o ressarcimento); art. 382 (preferência na compensação); art. 383 (prazo de 5 anos).</p>
+</div>
+</section>
+<section class="band" id="condicoes"><div class="wrap"><div class="fine"><h3>*Condições do crédito</h3><ol><li><b>Crédito do estoque na virada:</b> só para o cliente no regime regular da CBS em 2027 (empresas do Simples Nacional, em regra, não estão); vale para o estoque de Aerofrin existente em 1º/01/2027, comprado de empresa no Brasil para revenda; deve ser apurado e lançado até <b>30/06/2027</b>; é usado em <b>12 parcelas mensais</b>; só abate CBS, sem ressarcimento em dinheiro; validade de 5 anos.</li><li>O crédito do estoque vale para o Aerofrin comprado <b>diretamente da PharmaScience</b>, importadora do produto, que sai com PIS/Cofins monofásico destacado na nota (CST 02). Para o distribuidor, trata-se de bem adquirido no País (art. 381, § 3º, I). A lei veda o crédito para bens adquiridos com alíquota zero, isenção ou suspensão de PIS/Cofins (art. 381, § 1º, II): por isso, o Aerofrin comprado de outro distribuidor, que revende com alíquota zero de PIS/Cofins, não gera o crédito.</li><li>Com redução de 60% ou alíquota zero de IBS e CBS, o Aerofrin mantém o direito ao crédito do estoque, que é usado contra a CBS a pagar.</li></ol></div><p class="lei"><b>Referências:</b> LC 214/2025, arts. 381, 382 e 383, com alterações da LC 227/2026 (<a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">planalto.gov.br</a>); Lei 10.147/2000.</p></div></section>
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img alt="PharmaScience" src="logo.png"/><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+</body>
+</html>
