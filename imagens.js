@@ -1,15 +1,23 @@
-/* Baixar imagens por etapa: gera um conjunto de imagens horizontais (1600x900),
-   uma por etapa da página, e entrega o conjunto inteiro (zip no computador,
-   compartilhamento de arquivos no celular). */
+/* Baixar PDF e imagens por etapa: monta telas horizontais (1600x900), uma por
+   etapa da página. O PDF reúne todas as etapas, uma por página; as imagens saem
+   em conjunto (zip no computador, compartilhamento de arquivos no celular). */
 (function () {
   var btn = document.getElementById('shImg');
   if (!btn) return;
   var ok = document.getElementById('shOk');
   var pop = document.getElementById('sharePop');
   btn.textContent = 'Baixar imagens por etapa';
+  var pdfBtn = document.getElementById('shPdf');
+  if (!pdfBtn) {
+    pdfBtn = document.createElement('button');
+    pdfBtn.type = 'button'; pdfBtn.id = 'shPdf'; pdfBtn.className = 'wide';
+    btn.parentNode.insertBefore(pdfBtn, btn);
+  }
+  pdfBtn.textContent = 'Baixar PDF da página';
 
   var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   var ZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  var PDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
   var W = 1600, H = 900, PADX = 80, BODY_TOP = 118, BODY_BOT = 74;
   var CW = W - 2 * PADX, CH = H - BODY_TOP - BODY_BOT;
   var BASE = 1080, MAXS = 1.3, MINS = 1.1;
@@ -172,14 +180,43 @@
     }));
   }
 
-  function run() {
-    btn.disabled = true;
-    say('Preparando as imagens…');
-    var base = slug(document.title), host;
-    Promise.all([
-      load(H2C, function () { return !!window.html2canvas; }),
-      load(ZIP, function () { return !!window.JSZip; })
-    ]).then(function () {
+  function deliver(files, kind, base, n) {
+    var touch = window.matchMedia('(pointer:coarse)').matches;
+    if (touch && navigator.canShare && navigator.canShare({ files: files })) {
+      say('');
+      return navigator.share({ files: files, title: document.title }).catch(function () {});
+    }
+    function save(blob, name) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    }
+    if (kind === 'pdf') {
+      save(files[0], files[0].name);
+      say('PDF baixado, com ' + n + ' páginas.');
+      return;
+    }
+    say('Compactando ' + files.length + ' imagens…');
+    var zip = new window.JSZip();
+    files.forEach(function (f) { zip.file(f.name, f); });
+    return zip.generateAsync({ type: 'blob' }).then(function (z) {
+      save(z, base + '-imagens.zip');
+      say(files.length + ' imagens baixadas em um arquivo .zip.');
+    });
+  }
+
+  /* kind 'img': uma imagem PNG por etapa; kind 'pdf': um PDF horizontal, uma etapa por página */
+  function run(kind) {
+    var b = kind === 'pdf' ? pdfBtn : btn;
+    btn.disabled = pdfBtn.disabled = true;
+    say(kind === 'pdf' ? 'Preparando o PDF…' : 'Preparando as imagens…');
+    var base = slug(document.title), host, doc, total = 0;
+    var libs = [load(H2C, function () { return !!window.html2canvas; })];
+    libs.push(kind === 'pdf' ? load(PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); })
+                             : load(ZIP, function () { return !!window.JSZip; }));
+    Promise.all(libs).then(function () {
       return document.fonts && document.fonts.ready;
     }).then(function () {
       addCss();
@@ -188,10 +225,15 @@
       host.setAttribute('aria-hidden', 'true');
       document.body.appendChild(host);
       var slides = plan(host), files = [];
+      total = slides.length;
+      if (kind === 'pdf') {
+        doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
+        doc.setProperties({ title: document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
+      }
       var chain = Promise.resolve();
       slides.forEach(function (s, i) {
         chain = chain.then(function () {
-          say('Gerando a imagem ' + (i + 1) + ' de ' + slides.length + '…');
+          say((kind === 'pdf' ? 'Montando a página ' : 'Gerando a imagem ') + (i + 1) + ' de ' + slides.length + '…');
           var f = frame(s, i, slides.length);
           host.appendChild(f);
           var inn = f.querySelector('.sl-in');
@@ -200,43 +242,38 @@
           inn.style.transform = 'scale(' + sc + ')';
           return waitImgs(f).then(function () {
             return window.html2canvas(f, {
-              scale: 1, width: W, height: H, backgroundColor: '#ffffff', useCORS: true, logging: false,
+              scale: kind === 'pdf' ? 1.5 : 1, width: W, height: H, backgroundColor: '#ffffff', useCORS: true, logging: false,
               ignoreElements: function (e) { return e.tagName === 'VIDEO'; }
             });
           }).then(function (c) {
             host.removeChild(f);
-            return new Promise(function (r) { c.toBlob(r, 'image/png'); });
-          }).then(function (blob) {
-            var num = String(i + 1).padStart(2, '0');
-            files.push(new File([blob], base + '-etapa-' + num + '.png', { type: 'image/png' }));
+            if (kind === 'pdf') {
+              if (i > 0) doc.addPage([W, H], 'landscape');
+              doc.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H, undefined, 'FAST');
+              c.width = c.height = 0;
+              return;
+            }
+            return new Promise(function (r) { c.toBlob(r, 'image/png'); }).then(function (blob) {
+              var num = String(i + 1).padStart(2, '0');
+              files.push(new File([blob], base + '-etapa-' + num + '.png', { type: 'image/png' }));
+            });
           });
         });
       });
-      return chain.then(function () { return files; });
+      return chain.then(function () {
+        if (kind === 'pdf') return [new File([doc.output('blob')], base + '.pdf', { type: 'application/pdf' })];
+        return files;
+      });
     }).then(function (files) {
       if (host) host.remove();
-      var touch = window.matchMedia('(pointer:coarse)').matches;
-      if (touch && navigator.canShare && navigator.canShare({ files: files })) {
-        say('');
-        return navigator.share({ files: files, title: document.title }).catch(function () {});
-      }
-      say('Compactando ' + files.length + ' imagens…');
-      var zip = new window.JSZip();
-      files.forEach(function (f) { zip.file(f.name, f); });
-      return zip.generateAsync({ type: 'blob' }).then(function (z) {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(z);
-        a.download = base + '-imagens.zip';
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        say(files.length + ' imagens baixadas em um arquivo .zip.');
-      });
-    }).then(function () { btn.disabled = false; }, function () {
+      return deliver(files, kind, base, total);
+    }).then(function () { btn.disabled = pdfBtn.disabled = false; }, function () {
       if (host) host.remove();
       pop.classList.add('open');
-      say('Não foi possível gerar as imagens neste navegador.');
-      btn.disabled = false;
+      say(kind === 'pdf' ? 'Não foi possível gerar o PDF neste navegador.' : 'Não foi possível gerar as imagens neste navegador.');
+      btn.disabled = pdfBtn.disabled = false;
     });
   }
-  btn.addEventListener('click', run);
+  btn.addEventListener('click', function () { run('img'); });
+  pdfBtn.addEventListener('click', function () { run('pdf'); });
 })();
