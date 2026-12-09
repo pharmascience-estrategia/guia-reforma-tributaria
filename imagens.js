@@ -266,7 +266,8 @@
     });
     if (!people.length) people = [
       { name: 'Daniele Bitencourt', role: 'Estratégia Comercial', url: 'https://www.linkedin.com/in/danielebitencourt/', img: 'daniele-bitencourt.png' },
-      { name: 'Pollyanna Bruno', role: 'Tributarista', url: 'https://www.linkedin.com/in/pollyanna-bruno-182a01181/', img: 'pollyanna-bruno.png' }];
+      { name: 'Pollyanna Bruno', role: 'Tributarista', url: 'https://www.linkedin.com/in/pollyanna-bruno-182a01181/', img: 'pollyanna-bruno.png' },
+      { name: 'Oscar Lopes da Silva', role: 'Consultor Tributário', url: 'https://www.linkedin.com/in/oscar-lopes-da-silva-984b55245/', img: 'oscar-lopes-da-silva.png' }];
     people.forEach(function (pp) {
       var li = el('li');
       if (pp.img) { var im = el('img', 'av'); im.src = pp.img; im.alt = ''; li.appendChild(im); }
@@ -276,6 +277,7 @@
       if (pp.url) { var a = el('a', 'lk', 'in  Seguir no LinkedIn'); a.href = pp.url; d.appendChild(a); }
       li.appendChild(d); ul.appendChild(li);
     });
+    if (people.length > 2) ul.className = 'sl-menu three';
     nodes.push(ul);
     var more = el('p', 'sl-more');
     var site = el('a', '', 'Acompanhe novidades');
