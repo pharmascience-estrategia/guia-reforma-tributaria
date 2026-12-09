@@ -265,14 +265,13 @@ function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigato
  return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
  try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}document.body.removeChild(a)})}
 document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var d=info();
- var touch=window.matchMedia('(pointer:coarse)').matches;
- if(navigator.share&&touch){navigator.share({title:d.title,text:d.text,url:d.url}).catch(function(){})}else{openPop()}})});
+ openPop()})});
 document.getElementById('shCopy').addEventListener('click',function(){copy(info().url).then(function(){ok.textContent='Link copiado. É só colar na mensagem.'},function(){ok.textContent=info().url})});
 document.getElementById('shClose').addEventListener('click',closePop);
 pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
 })();
 </script>
-<script src="imagens.js?v=4"></script>
+<script src="imagens.js?v=5"></script>
 </body>
 </html>

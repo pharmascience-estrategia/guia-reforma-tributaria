@@ -14,6 +14,17 @@
     btn.parentNode.insertBefore(pdfBtn, btn);
   }
   pdfBtn.textContent = 'Baixar PDF da página';
+  /* No celular: botão extra para o compartilhamento do próprio aparelho */
+  if (navigator.share && window.matchMedia('(pointer:coarse)').matches && !document.getElementById('shNative')) {
+    var nat = document.createElement('button');
+    nat.type = 'button'; nat.id = 'shNative'; nat.className = 'wide';
+    nat.textContent = 'Mais opções do celular';
+    pdfBtn.parentNode.insertBefore(nat, pdfBtn);
+    nat.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      navigator.share({ title: document.title, text: 'Material da PharmaScience sobre a Reforma Tributária: ' + document.title, url: url }).catch(function () {});
+    });
+  }
 
   var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   var ZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
