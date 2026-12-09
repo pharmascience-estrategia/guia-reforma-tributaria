@@ -13,21 +13,15 @@
     pdfBtn.type = 'button'; pdfBtn.id = 'shPdf'; pdfBtn.className = 'wide';
     btn.parentNode.insertBefore(pdfBtn, btn);
   }
-  pdfBtn.textContent = 'Baixar PDF da página';
+  pdfBtn.textContent = 'Enviar PDF pelo WhatsApp';
   var intro = pop && pop.querySelector('.share-card p');
-  if (intro) intro.textContent = 'WhatsApp, e-mail e LinkedIn enviam o PDF desta página. Para mandar só o link, use Copiar link.';
-  /* No celular: botão extra para o compartilhamento do próprio aparelho */
-  if (navigator.share && window.matchMedia('(pointer:coarse)').matches && !document.getElementById('shNative')) {
-    var nat = document.createElement('button');
-    nat.type = 'button'; nat.id = 'shNative'; nat.className = 'wide';
-    nat.textContent = 'Mais opções do celular';
-    pdfBtn.parentNode.insertBefore(nat, pdfBtn);
-    nat.addEventListener('click', function () {
-      var url = location.href.split('#')[0];
-      navigator.share({ title: document.title, text: 'Material da PharmaScience sobre a Reforma Tributária: ' + document.title, url: url }).catch(function () {});
-    });
-  }
-
+  if (intro) intro.textContent = 'Envie o PDF desta página pelo WhatsApp, baixe as imagens ou copie o link.';
+  /* Janela enxuta: só Enviar PDF pelo WhatsApp, Baixar imagens por etapa e Copiar link */
+  ['shWa', 'shMail', 'shIn', 'shNative'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  var opts = btn.parentNode, copyBtn = document.getElementById('shCopy');
+  opts.insertBefore(pdfBtn, opts.firstChild);
+  opts.insertBefore(btn, pdfBtn.nextSibling);
+  if (copyBtn) { copyBtn.style.gridColumn = '1/-1'; opts.insertBefore(copyBtn, btn.nextSibling); }
   var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   var ZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
   var PDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
@@ -355,7 +349,7 @@
   var send = document.createElement('button');
   send.type = 'button'; send.id = 'shSend'; send.className = 'wide';
   send.style.cssText = 'display:none;background:#00a05a;border-color:#00a05a;color:#fff';
-  btn.parentNode.insertBefore(send, btn.parentNode.firstChild);
+  opts.insertBefore(send, pdfBtn.nextSibling);
   var sendAction = null;
   send.addEventListener('click', function () { if (sendAction) sendAction(); });
   function offer(label, action) {
@@ -374,7 +368,7 @@
       var what = kind === 'pdf' ? 'o PDF' : 'as ' + files.length + ' imagens';
       say((kind === 'pdf' ? 'PDF pronto, com ' + n + ' páginas.' : files.length + ' imagens prontas.') +
           (channel ? ' Toque no botão verde e escolha o ' + channel.name + '.' : ' Toque no botão verde para enviar ou salvar.'));
-      offer(channel ? 'Enviar ' + what + ' pelo ' + channel.name : 'Enviar ou salvar ' + what, function () {
+      offer(channel ? 'Toque aqui para enviar pelo ' + channel.name : 'Enviar ou salvar ' + what, function () {
         var data = { files: files, title: document.title };
         if (channel) data.text = shareText();
         navigator.share(data).catch(function (e) {
@@ -530,14 +524,7 @@
     });
   }
   btn.addEventListener('click', function () { run('img'); });
-  pdfBtn.addEventListener('click', function () { run('pdf'); });
-  /* WhatsApp, e-mail e LinkedIn enviam o PDF da página */
-  [['shWa', 'WhatsApp'], ['shMail', 'e-mail'], ['shIn', 'LinkedIn']].forEach(function (c) {
-    var a = document.getElementById(c[0]);
-    if (!a) return;
-    a.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      run('pdf', { name: c[1], link: a.href });
-    }, true);
+  pdfBtn.addEventListener('click', function () {
+    run('pdf', { name: 'WhatsApp', link: 'https://wa.me/?text=' + encodeURIComponent(shareText()) });
   });
 })();
