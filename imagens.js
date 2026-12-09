@@ -55,7 +55,30 @@
       '.sl-in h1{font-size:44px}.sl-in .cards{padding:0}' +
       '.sl-foot{position:absolute;left:' + PADX + 'px;right:' + PADX + 'px;bottom:22px;display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#5a6178}' +
       '.sl-foot b{color:#161f78}' +
-      '.sl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%)}';
+      '.sl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%)}' +
+      '.sl-foot a{color:#161f78;font-weight:700;text-decoration:underline}' +
+      '.sl-in .sl-h{font-size:34px;line-height:1.15;color:#161f78;margin:0 0 18px;font-weight:800}' +
+      '.sl-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
+      '.sl-menu li{border:2px solid #0bbcf0;border-radius:16px;padding:14px 18px;background:#fff;display:flex;gap:14px;align-items:flex-start}' +
+      '.sl-menu li.off{border:2px dashed #d3d8e4;background:#f6f7fa}' +
+      '.sl-menu.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sl-menu.three li{padding:12px 14px}.sl-menu.three b{font-size:17px}.sl-menu.three p{font-size:13px}' +
+      '.sl-menu .n{flex:none;width:34px;height:34px;border-radius:50%;background:#161f78;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}' +
+      '.sl-menu li.off .n{background:#9aa1b5}' +
+      '.sl-menu img.av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}' +
+      '.sl-menu b{display:block;font-size:19px;line-height:1.2;color:#161f78}' +
+      '.sl-menu li.off b{color:#7d8499}' +
+      '.sl-menu p{margin:4px 0 8px;font-size:14px;line-height:1.35;color:#5a6178}' +
+      '.sl-menu .st{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;background:#00a05a;color:#fff;text-decoration:none}' +
+      '.sl-menu .st.web{background:#161f78}.sl-menu li.off .st{background:#d3d8e4;color:#5a6178}' +
+      '.sl-menu a.lk{display:inline-block;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:800;background:#0a66c2;color:#fff;text-decoration:none}' +
+      '.sl-qa{background:#f3f6fb;border-radius:14px;padding:14px 18px;margin:0 0 10px}' +
+      '.sl-qa b{display:block;color:#161f78;font-size:18px;margin-bottom:4px}' +
+      '.sl-qa p{margin:0;font-size:16px;line-height:1.45;color:#141a3d}' +
+      '.sl-qa small{display:block;margin-top:6px;font-size:13px;color:#5a6178}' +
+      '.sl-note{font-size:16px;color:#5a6178;margin:12px 0 0}.sl-note b{color:#161f78}' +
+      '.sl-site{display:block;margin:0 0 26px;padding:18px 22px;border-radius:16px;background:#161f78;color:#fff;text-decoration:none}' +
+      '.sl-site small{display:block;font-size:15px;color:#bfe9fb;margin-bottom:4px}' +
+      '.sl-site span{font-size:24px;font-weight:800;text-decoration:underline}';
     document.head.appendChild(st);
   }
 
@@ -63,7 +86,7 @@
   function sections() {
     var list = document.querySelectorAll('header.band, section.band, main > header, main > .cards, main > .faq, main > .ask');
     return Array.prototype.filter.call(list, function (s) {
-      return !s.closest('.share-pop') && !s.classList.contains('video') && s.offsetParent !== null;
+      return !s.closest('.share-pop') && !s.classList.contains('video') && s.id !== 'redacao' && s.offsetParent !== null;
     });
   }
   function contentRoot(sec) {
@@ -135,25 +158,146 @@
     return parts;
   }
   /* Monta as telas: agrupa blocos até a altura máxima e quebra o resto */
+  function chunk(title, blocks, host, slides) {
+    var all = [];
+    blocks.forEach(function (b) { all = all.concat(splitBig(b, host)); });
+    var cur = [], limit = CH / MINS;
+    all.forEach(function (b) {
+      var next = cur.concat([b]);
+      if (cur.length && measure(host, next) > limit) {
+        slides.push({ title: title, nodes: cur });
+        var cont = document.createElement('h2');
+        cont.className = 'sl-h';
+        cont.textContent = title + ' (continuação)';
+        cur = title ? [cont, b] : [b];
+      } else cur = next;
+    });
+    if (cur.length) slides.push({ title: title, nodes: cur });
+    return slides;
+  }
   function plan(host) {
     var slides = [];
-    sections().forEach(function (sec) {
-      var title = titleOf(sec);
-      var blocks = [];
-      blocksOf(sec).forEach(function (b) { blocks = blocks.concat(splitBig(b, host)); });
-      var cur = [], limit = CH / MINS;
-      blocks.forEach(function (b) {
-        var next = cur.concat([b]);
-        if (cur.length && measure(host, next) > limit) {
-          slides.push({ title: title, nodes: cur });
-          var cont = document.createElement('h2');
-          cont.textContent = title + ' (continuação)';
-          cur = title ? [cont, b] : [b];
-        } else cur = next;
-      });
-      if (cur.length) slides.push({ title: title, nodes: cur });
-    });
+    sections().forEach(function (sec) { chunk(titleOf(sec), blocksOf(sec), host, slides); });
     return slides;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function isHome() { return !!document.querySelector('main > .cards'); }
+  function guideUrl() { return new URL('./', location.href).href; }
+
+  /* Página inicial: capa, menu organizado, conteúdo das páginas liberadas, dúvidas e redação */
+  function homeParts(host) {
+    var parts = [];
+    var head = document.querySelector('main > header');
+    if (head) parts.push({ slides: chunk('', blocksOf(head), host, []) });
+
+    var ul = el('ul', 'sl-menu three'), pages = [];
+    document.querySelectorAll('main > .cards > .card').forEach(function (c) {
+      var off = c.classList.contains('locked') || !c.getAttribute('href');
+      var li = el('li', off ? 'off' : '');
+      var n = c.querySelector('.num');
+      li.appendChild(el('span', 'n', n ? n.textContent.trim() : '•'));
+      var d = el('div');
+      d.appendChild(el('b', '', (c.querySelector('h2') || c).textContent.trim()));
+      var pp = c.querySelector('p');
+      if (pp) d.appendChild(el('p', '', pp.textContent.trim()));
+      d.appendChild(el('span', 'st', off ? 'Em avaliação tributária' : 'Neste PDF'));
+      li.appendChild(d); ul.appendChild(li);
+      if (!off) pages.push(c.getAttribute('href'));
+    });
+    [['Ficha técnica de produtos', 'Planilha em Excel com EAN, registro, NCM, CEST e preços CMED.', 'No site', '#ficha'],
+     ['Vídeo', 'Do remédio na fábrica até você: como a CBS muda cada etapa da cadeia.', 'No site', '#video'],
+     ['Dúvidas frequentes', 'Respostas curtas, com a base legal de cada uma.', 'Neste PDF', '']].forEach(function (it) {
+      var li = el('li'); li.appendChild(el('span', 'n', '+'));
+      var d = el('div'); d.appendChild(el('b', '', it[0])); d.appendChild(el('p', '', it[1]));
+      var st = el(it[3] ? 'a' : 'span', it[3] ? 'st web' : 'st', it[2]);
+      if (it[3]) st.href = guideUrl() + it[3];
+      d.appendChild(st);
+      li.appendChild(d); ul.appendChild(li);
+    });
+    parts.push({ slides: chunk('Menu', [el('h2', 'sl-h', 'O que tem no Guia'), ul], host, []) });
+
+    pages.forEach(function (href) { parts.push({ page: href }); });
+
+    var faq = document.querySelector('main > .faq');
+    if (faq) {
+      var qs = [];
+      faq.querySelectorAll('details').forEach(function (dt) {
+        var box = el('div', 'sl-qa');
+        box.appendChild(el('b', '', dt.querySelector('summary').textContent.trim()));
+        var pa = dt.querySelector('p').cloneNode(true), base = pa.querySelector('.base');
+        if (base) pa.removeChild(base);
+        box.appendChild(el('p', '', pa.textContent.trim()));
+        if (base) box.appendChild(el('small', '', base.textContent.trim()));
+        qs.push(box);
+      });
+      var note = el('p', 'sl-note');
+      note.appendChild(el('b', '', 'Ficou com alguma dúvida? '));
+      var ask = el('a', '', 'envie pelo Guia');
+      ask.href = guideUrl() + '#pergunte';
+      note.appendChild(ask);
+      qs.push(note);
+      parts.push({ slides: chunk('Dúvidas frequentes', [el('h2', 'sl-h', 'Dúvidas frequentes')].concat(qs), host, []) });
+    }
+    return parts;
+  }
+
+  /* Tela final de todo PDF e conjunto de imagens: link do Guia e LinkedIn de quem escreve */
+  function followSlide(host) {
+    var nodes = [el('h2', 'sl-h', 'Acompanhe as novidades')];
+    var site = el('a', 'sl-site');
+    site.href = guideUrl();
+    site.appendChild(el('small', '', 'Guia completo, materiais novos e atualizações'));
+    site.appendChild(el('span', '', site.href.replace(/^https?:\/\//, '')));
+    nodes.push(site);
+    var ul = el('ul', 'sl-menu');
+    var people = [];
+    document.querySelectorAll('#redacao .author').forEach(function (a) {
+      var l = a.querySelector('a.li'), im = a.querySelector('img');
+      people.push({ name: (a.querySelector('b') || a).textContent.trim(), role: (a.querySelector('small') || {}).textContent || '',
+                    url: l ? l.href : '', img: im ? im.src : '' });
+    });
+    if (!people.length) people = [
+      { name: 'Daniele Bitencourt', role: 'Estratégia Comercial', url: 'https://www.linkedin.com/in/danielebitencourt/', img: 'daniele-bitencourt.png' },
+      { name: 'Pollyanna Bruno', role: 'Tributarista', url: 'https://www.linkedin.com/in/pollyanna-bruno-182a01181/', img: 'pollyanna-bruno.png' }];
+    people.forEach(function (pp) {
+      var li = el('li');
+      if (pp.img) { var im = el('img', 'av'); im.src = pp.img; im.alt = ''; li.appendChild(im); }
+      var d = el('div');
+      d.appendChild(el('b', '', pp.name));
+      d.appendChild(el('p', '', pp.role.trim() + ' · ' + pp.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')));
+      if (pp.url) { var a = el('a', 'lk', 'in  Seguir no LinkedIn'); a.href = pp.url; d.appendChild(a); }
+      li.appendChild(d); ul.appendChild(li);
+    });
+    nodes.push(ul);
+    return chunk('Acompanhe as novidades', nodes, host, []);
+  }
+
+  /* Abre uma página liberada em segundo plano e usa o mesmo gerador dentro dela */
+  function openPage(href) {
+    return new Promise(function (res) {
+      var f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:absolute;left:-30000px;top:0;width:1280px;height:900px;border:0';
+      var done = false;
+      function fail() { if (!done) { done = true; f.remove(); res(null); } }
+      var t = setTimeout(fail, 45000);
+      f.onload = function () {
+        var tries = 0;
+        (function wait() {
+          var ex = f.contentWindow && f.contentWindow.__psExport;
+          if (ex) {
+            ex.prepare().then(function (n) { clearTimeout(t); done = true; res({ frame: f, ex: ex, count: n }); }, fail);
+          } else if (++tries < 100) setTimeout(wait, 100); else fail();
+        })();
+      };
+      f.src = href;
+      document.body.appendChild(f);
+    });
   }
 
   function frame(s, i, n) {
@@ -164,12 +308,14 @@
       '<div class="sl-stripe"></div>' +
       '<div class="sl-head"><img alt="PharmaScience"><span class="t"></span><span class="sl-step"></span></div>' +
       '<div class="sl-body"><div class="sl-in"></div></div>' +
-      '<div class="sl-foot"><span><b>PharmaScience</b> · Guia de Oportunidades da Reforma Tributária</span><span class="u"></span></div>' +
+      '<div class="sl-foot"><span><b>PharmaScience</b> · Guia de Oportunidades da Reforma Tributária</span><a class="u"></a></div>' +
       '<div class="sl-bar"></div>';
     f.querySelector('img').src = logo ? logo.src : 'logo.png';
     f.querySelector('.t').textContent = document.title;
     f.querySelector('.sl-step').textContent = 'Etapa ' + (i + 1) + ' de ' + n;
-    f.querySelector('.u').textContent = location.host + location.pathname;
+    var u = f.querySelector('.u');
+    u.href = location.origin + location.pathname;
+    u.textContent = location.host + location.pathname;
     var inn = f.querySelector('.sl-in');
     s.nodes.forEach(function (x) { inn.appendChild(x); });
     return f;
@@ -207,68 +353,115 @@
     });
   }
 
+  function libsFor(kind) {
+    var l = [load(H2C, function () { return !!window.html2canvas; })];
+    if (kind === 'pdf') l.push(load(PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); }));
+    if (kind === 'img') l.push(load(ZIP, function () { return !!window.JSZip; }));
+    return Promise.all(l).then(function () { return document.fonts && document.fonts.ready; });
+  }
+  function newHost() {
+    addCss();
+    var h = document.createElement('div');
+    h.className = 'sl-host';
+    h.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(h);
+    return h;
+  }
+  /* Desenha uma tela (numeração do conjunto inteiro) e devolve o canvas, com as áreas de link */
+  function draw(host, s, idx, total, scale) {
+    var f = frame(s, idx, total);
+    host.appendChild(f);
+    var inn = f.querySelector('.sl-in');
+    var sc = Math.min(MAXS, CW / BASE, CH / inn.scrollHeight);
+    inn.style.transform = 'scale(' + sc + ')';
+    return waitImgs(f).then(function () {
+      var fr = f.getBoundingClientRect();
+      var links = Array.prototype.map.call(f.querySelectorAll('a[href]'), function (a) {
+        var r = a.getBoundingClientRect();
+        return { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, url: a.href };
+      }).filter(function (l) { return l.w > 0 && l.h > 0 && /^https?:/.test(l.url); });
+      return window.html2canvas(f, {
+        scale: scale, width: W, height: H, backgroundColor: '#ffffff', useCORS: true, logging: false,
+        ignoreElements: function (e) { return e.tagName === 'VIDEO' || e.tagName === 'IFRAME'; }
+      }).then(function (c) { c.__links = links; return c; });
+    }).then(function (c) { host.removeChild(f); return c; });
+  }
+  /* Usado quando esta página é aberta pela página inicial */
+  var mine = null;
+  window.__psExport = {
+    prepare: function () {
+      return libsFor('none').then(function () {
+        var host = newHost();
+        mine = { host: host, slides: plan(host) };
+        return mine.slides.length;
+      });
+    },
+    render: function (i, idx, total, scale) { return draw(mine.host, mine.slides[i], idx, total, scale); }
+  };
+
   /* kind 'img': uma imagem PNG por etapa; kind 'pdf': um PDF horizontal, uma etapa por página */
   function run(kind) {
-    var b = kind === 'pdf' ? pdfBtn : btn;
     btn.disabled = pdfBtn.disabled = true;
     say(kind === 'pdf' ? 'Preparando o PDF…' : 'Preparando as imagens…');
-    var base = slug(document.title), host, doc, total = 0;
-    var libs = [load(H2C, function () { return !!window.html2canvas; })];
-    libs.push(kind === 'pdf' ? load(PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); })
-                             : load(ZIP, function () { return !!window.JSZip; }));
-    Promise.all(libs).then(function () {
-      return document.fonts && document.fonts.ready;
-    }).then(function () {
-      addCss();
-      host = document.createElement('div');
-      host.className = 'sl-host';
-      host.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(host);
-      var slides = plan(host), files = [];
-      total = slides.length;
-      if (kind === 'pdf') {
-        doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
-        doc.setProperties({ title: document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
-      }
-      var chain = Promise.resolve();
-      slides.forEach(function (s, i) {
-        chain = chain.then(function () {
-          say((kind === 'pdf' ? 'Montando a página ' : 'Gerando a imagem ') + (i + 1) + ' de ' + slides.length + '…');
-          var f = frame(s, i, slides.length);
-          host.appendChild(f);
-          var inn = f.querySelector('.sl-in');
-          var h = inn.scrollHeight;
-          var sc = Math.min(MAXS, CW / BASE, CH / h);
-          inn.style.transform = 'scale(' + sc + ')';
-          return waitImgs(f).then(function () {
-            return window.html2canvas(f, {
-              scale: kind === 'pdf' ? 1.5 : 1, width: W, height: H, backgroundColor: '#ffffff', useCORS: true, logging: false,
-              ignoreElements: function (e) { return e.tagName === 'VIDEO'; }
-            });
-          }).then(function (c) {
-            host.removeChild(f);
-            if (kind === 'pdf') {
-              if (i > 0) doc.addPage([W, H], 'landscape');
-              doc.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H, undefined, 'FAST');
-              c.width = c.height = 0;
-              return;
-            }
-            return new Promise(function (r) { c.toBlob(r, 'image/png'); }).then(function (blob) {
-              var num = String(i + 1).padStart(2, '0');
-              files.push(new File([blob], base + '-etapa-' + num + '.png', { type: 'image/png' }));
-            });
-          });
+    var base = slug(document.title), host, doc, total = 0, frames = [];
+    var scale = kind === 'pdf' ? 1.5 : 1;
+    libsFor(kind).then(function () {
+      host = newHost();
+      var parts = isHome() ? homeParts(host) : [{ slides: plan(host) }];
+      parts.push({ slides: followSlide(host) });
+      var opening = Promise.resolve();
+      parts.forEach(function (p) {
+        if (!p.page) return;
+        opening = opening.then(function () {
+          say('Juntando o conteúdo das páginas liberadas…');
+          return openPage(p.page).then(function (r) { if (r) { frames.push(r.frame); p.ext = r; } });
         });
       });
-      return chain.then(function () {
-        if (kind === 'pdf') return [new File([doc.output('blob')], base + '.pdf', { type: 'application/pdf' })];
-        return files;
+      return opening.then(function () {
+        parts = parts.filter(function (p) { return !p.page || p.ext; });
+        parts.forEach(function (p) { total += p.page ? p.ext.count : p.slides.length; });
+        if (kind === 'pdf') {
+          doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
+          doc.setProperties({ title: document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
+        }
+        var files = [], idx = 0, chain = Promise.resolve();
+        function add(getCanvas) {
+          chain = chain.then(function () {
+            var i = idx++;
+            say((kind === 'pdf' ? 'Montando a página ' : 'Gerando a imagem ') + (i + 1) + ' de ' + total + '…');
+            return getCanvas(i).then(function (c) {
+              if (kind === 'pdf') {
+                if (i > 0) doc.addPage([W, H], 'landscape');
+                doc.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H, undefined, 'FAST');
+                (c.__links || []).forEach(function (l) { doc.link(l.x, l.y, l.w, l.h, { url: l.url }); });
+                c.width = c.height = 0;
+                return;
+              }
+              return new Promise(function (r) { c.toBlob(r, 'image/png'); }).then(function (blob) {
+                files.push(new File([blob], base + '-etapa-' + String(i + 1).padStart(2, '0') + '.png', { type: 'image/png' }));
+              });
+            });
+          });
+        }
+        parts.forEach(function (p) {
+          if (p.page) {
+            for (var k = 0; k < p.ext.count; k++) (function (k) {
+              add(function (i) { return p.ext.ex.render(k, i, total, scale); });
+            })(k);
+          } else p.slides.forEach(function (s) { add(function (i) { return draw(host, s, i, total, scale); }); });
+        });
+        return chain.then(function () {
+          if (kind === 'pdf') return [new File([doc.output('blob')], base + '.pdf', { type: 'application/pdf' })];
+          return files;
+        });
       });
     }).then(function (files) {
       if (host) host.remove();
+      frames.forEach(function (f) { f.remove(); });
       return deliver(files, kind, base, total);
     }).then(function () { btn.disabled = pdfBtn.disabled = false; }, function () {
       if (host) host.remove();
+      frames.forEach(function (f) { f.remove(); });
       pop.classList.add('open');
       say(kind === 'pdf' ? 'Não foi possível gerar o PDF neste navegador.' : 'Não foi possível gerar as imagens neste navegador.');
       btn.disabled = pdfBtn.disabled = false;
