@@ -76,6 +76,7 @@
       '.sl-qa p{margin:0;font-size:16px;line-height:1.45;color:#141a3d}' +
       '.sl-qa small{display:block;margin-top:6px;font-size:13px;color:#5a6178}' +
       '.sl-note{font-size:16px;color:#5a6178;margin:12px 0 0}.sl-note b{color:#161f78}' +
+      '.sl-more{margin:22px 0 0;font-size:16px;color:#5a6178}.sl-more a{color:#2b72aa;font-weight:700;text-decoration:underline}' +
       '.sl-site{display:block;margin:0 0 26px;padding:18px 22px;border-radius:16px;background:#161f78;color:#fff;text-decoration:none}' +
       '.sl-site small{display:block;font-size:15px;color:#bfe9fb;margin-bottom:4px}' +
       '.sl-site span{font-size:24px;font-weight:800;text-decoration:underline}';
@@ -248,12 +249,7 @@
 
   /* Tela final de todo PDF e conjunto de imagens: link do Guia e LinkedIn de quem escreve */
   function followSlide(host) {
-    var nodes = [el('h2', 'sl-h', 'Acompanhe as novidades')];
-    var site = el('a', 'sl-site');
-    site.href = guideUrl();
-    site.appendChild(el('small', '', 'Guia completo, materiais novos e atualizações'));
-    site.appendChild(el('span', '', site.href.replace(/^https?:\/\//, '')));
-    nodes.push(site);
+    var nodes = [el('h2', 'sl-h', 'Redação')];
     var ul = el('ul', 'sl-menu');
     var people = [];
     document.querySelectorAll('#redacao .author').forEach(function (a) {
@@ -274,7 +270,12 @@
       li.appendChild(d); ul.appendChild(li);
     });
     nodes.push(ul);
-    return chunk('Acompanhe as novidades', nodes, host, []);
+    var more = el('p', 'sl-more');
+    var site = el('a', '', 'Acompanhe novidades');
+    site.href = guideUrl();
+    more.appendChild(site);
+    nodes.push(more);
+    return chunk('Redação', nodes, host, []);
   }
 
   /* Abre uma página liberada em segundo plano e usa o mesmo gerador dentro dela */
