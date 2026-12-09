@@ -204,7 +204,7 @@
     if (head) parts.push({ slides: chunk('', blocksOf(head), host, []) });
 
     var ul = el('ul', 'sl-menu three'), pages = [];
-    document.querySelectorAll('main > .cards > .card').forEach(function (c) {
+    document.querySelectorAll('main > .cards .card').forEach(function (c) {
       var off = c.classList.contains('locked') || !c.getAttribute('href');
       var li = el('li', off ? 'off' : '');
       var n = c.querySelector('.num');
@@ -357,8 +357,11 @@
     try { send.focus(); } catch (e) {}
   }
   function hideOffer() { send.style.display = 'none'; sendAction = null; }
+  var target = null;
+  function curTitle() { return target ? target.title : document.title; }
+  function curUrl() { return target ? target.url : location.href.split('#')[0]; }
   function shareText() {
-    return 'Material da PharmaScience sobre a Reforma Tributária: ' + document.title + '\n' + location.href.split('#')[0];
+    return 'Material da PharmaScience sobre a Reforma Tributária: ' + curTitle() + '\n' + curUrl();
   }
 
   /* Entrega: no celular, um toque em "Enviar" abre o compartilhamento do aparelho com o arquivo;
@@ -369,7 +372,7 @@
       say((kind === 'pdf' ? 'PDF pronto, com ' + n + ' páginas.' : files.length + ' imagens prontas.') +
           (channel ? ' Toque no botão verde e escolha o ' + channel.name + '.' : ' Toque no botão verde para enviar ou salvar.'));
       offer(channel ? 'Toque aqui para enviar pelo ' + channel.name : 'Enviar ou salvar ' + what, function () {
-        var data = { files: files, title: document.title };
+        var data = { files: files, title: curTitle() };
         if (channel) data.text = shareText();
         navigator.share(data).catch(function (e) {
           if (e && e.name === 'AbortError') return;
@@ -453,15 +456,16 @@
   function run(kind, channel) {
     if (busy) return;
     hideOffer();
-    if (ready[kind]) { var r = ready[kind]; deliver(r.files, kind, r.base, r.total, channel); return; }
+    var key = kind + '|' + (target ? target.href : '');
+    if (ready[key]) { var r = ready[key]; deliver(r.files, kind, r.base, r.total, channel); return; }
     busy = true;
     btn.disabled = pdfBtn.disabled = true;
     say(kind === 'pdf' ? 'Preparando o PDF…' : 'Preparando as imagens…');
-    var base = slug(document.title), host, doc, total = 0, frames = [];
+    var base = slug(curTitle()), host, doc, total = 0, frames = [], tgt = target;
     var scale = kind === 'pdf' ? 1.5 : 1;
     libsFor(kind).then(function () {
       host = newHost();
-      var parts = isHome() ? homeParts(host) : [{ slides: plan(host) }];
+      var parts = tgt ? [{ page: tgt.href }] : isHome() ? homeParts(host) : [{ slides: plan(host) }];
       parts.push({ slides: followSlide(host) });
       var opening = Promise.resolve();
       parts.forEach(function (p) {
@@ -476,7 +480,7 @@
         parts.forEach(function (p) { total += p.page ? p.ext.count : p.slides.length; });
         if (kind === 'pdf') {
           doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
-          doc.setProperties({ title: document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
+          doc.setProperties({ title: tgt ? tgt.title : document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
         }
         var files = [], idx = 0, chain = Promise.resolve();
         function add(getCanvas) {
@@ -512,7 +516,7 @@
     }).then(function (files) {
       if (host) host.remove();
       frames.forEach(function (f) { f.remove(); });
-      ready[kind] = { files: files, base: base, total: total };
+      ready[key] = { files: files, base: base, total: total };
       return deliver(files, kind, base, total, channel);
     }).then(function () { busy = false; btn.disabled = pdfBtn.disabled = false; }, function () {
       busy = false;
@@ -524,6 +528,58 @@
     });
   }
   btn.addEventListener('click', function () { run('img'); });
+
+  var head = document.getElementById('shareTitle');
+  function setTarget(t) {
+    target = t;
+    hideOffer(); say('');
+    if (head) head.textContent = t ? 'Compartilhar: ' + t.title : 'Compartilhar com cliente';
+    if (intro) intro.textContent = t ? 'Envie o PDF deste material pelo WhatsApp, baixe as imagens ou copie o link.'
+                                     : 'Envie o PDF desta página pelo WhatsApp, baixe as imagens ou copie o link.';
+  }
+  /* o botão do topo volta a compartilhar a página atual */
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    b.addEventListener('click', function () { setTarget(null); }, true);
+  });
+  /* Copiar link copia o endereço do material escolhido */
+  if (copyBtn) copyBtn.addEventListener('click', function (e) {
+    if (!target) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var u = target.url;
+    var done = function () { say('Link copiado. É só colar na mensagem.'); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(done, function () { say(u); });
+    else say(u);
+  }, true);
+
+  /* Página inicial: um botão "Compartilhar com cliente" em cada material liberado */
+  if (isHome()) {
+    var st = document.createElement('style');
+    st.textContent = '.cardbox{display:flex;flex-direction:column;gap:10px;min-width:0}.cardbox>.card{flex:1}' +
+      '.card-share{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #161f78;background:#fff;color:#161f78;font:inherit;font-size:15px;font-weight:800;cursor:pointer}' +
+      '.card-share:hover,.card-share:focus-visible{background:#161f78;color:#fff;outline:none}.card-share svg{width:18px;height:18px;flex:none}';
+    document.head.appendChild(st);
+    var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+    document.querySelectorAll('main > .cards > a.card[href]').forEach(function (card) {
+      var href = card.getAttribute('href');
+      var t = { href: href, url: new URL(href, location.href).href,
+                title: ((card.querySelector('h2') || card).textContent || '').trim() };
+      var box = document.createElement('div');
+      box.className = 'cardbox';
+      card.parentNode.insertBefore(box, card);
+      box.appendChild(card);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'card-share';
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-label', 'Compartilhar com cliente: ' + t.title);
+      b.innerHTML = icon + '<span>Compartilhar com cliente</span>';
+      b.addEventListener('click', function () {
+        setTarget(t);
+        pop.classList.add('open');
+        try { pdfBtn.focus(); } catch (e) {}
+      });
+      box.appendChild(b);
+    });
+  }
   pdfBtn.addEventListener('click', function () {
     run('pdf', { name: 'WhatsApp', link: 'https://wa.me/?text=' + encodeURIComponent(shareText()) });
   });
