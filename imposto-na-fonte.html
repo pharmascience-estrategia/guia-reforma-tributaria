@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposto retido na fonte: como o crédito de 9,25% aparece para você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--red:#e6261f;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--blue:#161f78;--green:#00a05a;--amber:#0bbcf0;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+.stripe{height:8px;background:var(--grad)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--mute);font-weight:600}
+.home{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.home:hover,.home:focus-visible{border-color:var(--navy)}
+h1,h2{color:var(--navy)}
+section{border-top:0!important;position:relative}
+section::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.dot{background:var(--grad2)!important;color:#fff!important;box-shadow:0 4px 12px rgba(22,31,120,.25)}
+.tldr{background:var(--navy)!important;position:relative;overflow:hidden;border:0}
+.tldr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+.qh{font-size:22px;color:var(--navy);margin:28px 0 10px}
+.q{position:relative;background:#fff;border-radius:18px;padding:3px;background-image:var(--grad);margin:0 0 16px;box-shadow:0 8px 24px rgba(22,31,120,.12)}
+.q p{margin:0;background:#fff;border-radius:15px;padding:22px 24px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.q strong{color:var(--cyan);white-space:nowrap}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:15px;color:var(--mute)}
+.tldr{background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px;margin:22px 0;font-size:18px}
+.tldr strong{display:block;font-size:14px;opacity:.85;margin-bottom:4px}
+section{border-top:1px solid var(--line)}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.why{border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.why strong:first-child{display:block;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmp .box{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.big{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1;margin:4px 0 6px;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+tr.tot td{border-bottom:0;font-weight:800}
+.check{padding-left:22px}.check li{list-style:none;position:relative}
+.check li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+a{color:var(--blue)}
+.lei{break-inside:avoid;font-size:13px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.lei b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kpi a{color:inherit;text-decoration:none}
+.kpi{border-radius:18px;padding:3px;background-image:var(--grad)}
+.kpi div{background:#fff;border-radius:15px;padding:20px 22px;height:100%}
+.kpi b{display:block;font-size:clamp(40px,7vw,60px);line-height:1;font-weight:800;color:var(--navy)}
+.kpi span{display:block;margin-top:8px;font-size:16px;color:var(--ink)}
+.kpi small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.rate{width:100%;margin:10px 0 4px}
+.rate td,.rate th{padding:8px 6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:6px;margin:16px 0}
+.node{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.node b{display:block;color:var(--navy);font-size:16px}
+.node span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.arrow{display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:22px}
+.code{display:inline-block;font-weight:800;color:#fff;background:var(--navy);border-radius:8px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.code.z{background:var(--green)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ben .box{margin:0}
+.ben h3{margin:0 0 6px;color:var(--navy)}
+.fine{font-size:12.5px;line-height:1.55;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.fine h3{font-size:13px;margin:0 0 6px;color:var(--ink)}
+.fine ol{margin:0;padding-left:18px}.fine li{margin-bottom:4px}
+.fine b{color:var(--ink);font-weight:600}
+.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{background:#0bbcf0;color:#161f78;outline:none}
+.share-btn svg{width:18px;height:18px;flex:none}
+.brand .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-pop{position:fixed;inset:0;background:rgba(20,26,61,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.share-pop.open{display:flex}
+.share-card{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.share-pop{align-items:center}}
+.share-card h3{margin:0 0 4px;color:#161f78;font-size:20px}
+.share-card p{margin:0 0 14px;color:#5a6178;font-size:14px}
+.share-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share-opts a,.share-opts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid #e2e6f0;background:#fff;color:#141a3d;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.share-opts a:hover,.share-opts button:hover{border-color:#161f78}
+.share-close{margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:#5a6178;font:inherit;font-weight:700;cursor:pointer}
+.share-ok{display:block;min-height:20px;margin-top:8px;text-align:center;color:#00a05a;font-weight:700;font-size:14px}
+.share-opts .wide{grid-column:1/-1;background:#161f78;color:#fff;border-color:#161f78}
+.share-opts .wide:hover{background:#0bbcf0;color:#161f78;border-color:#0bbcf0}
+@media(max-width:600px){.cmp,.hero,.ben,.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:28px}.big{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · Imposto na fonte e crédito do estoque</span><span class="tools"><button type="button" class="share-btn" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar com cliente</button><a class="home" href="index.html">← Início</a></span></div>
+<header class="band">
+<div class="wrap">
+<span class="tag" style="background:var(--navy)">Medicamentos · PIS/Cofins monofásico</span>
+<h1>Imposto retido na fonte: como o crédito de 9,25% aparece para você</h1>
+<p class="lead">Hoje o PIS/Cofins do medicamento é recolhido de uma vez, na fonte, pela indústria ou pela importadora, e chega até você embutido no preço. Na virada para 2027, a Lei Complementar 214/2025 transforma esse imposto embutido no estoque em crédito presumido de CBS.</p>
+<div class="hero">
+<div class="kpi"><div><b>9,25%</b><span>de crédito presumido de CBS sobre o estoque</span><small>Estoque existente em 1º/01/2027 (art. 381, § 3º, I)</small></div></div>
+<div class="kpi"><div><b>12x</b><span>parcelas mensais abatendo a CBS a pagar</span><small>Crédito apurado até 30/06/2027 (art. 381, § 4º)</small></div></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="fonte">
+<div class="wrap">
+<h2>O que é o imposto “retido na fonte”</h2>
+<p>No regime monofásico (Lei 10.147/2000), a indústria ou a importadora recolhe o PIS/Cofins de toda a cadeia. O distribuidor revende com alíquota zero de PIS/Cofins. Você não recolhe esse imposto, mas ele já estava no preço que você pagou.</p>
+<div class="flow">
+<div class="node"><b>Indústria ou importadora</b><span>recolhe o PIS/Cofins da cadeia</span><span><i class="code">CST 02</i></span></div>
+<div class="arrow">→</div>
+<div class="node"><b>Distribuidor</b><span>revende com alíquota zero</span><span><i class="code z">CST 04</i></span></div>
+<div class="arrow">→</div>
+<div class="node"><b>Farmácia ou hospital</b><span>recebe o produto com o imposto já pago na origem</span></div>
+</div>
+<p>Em 2027, o PIS/Cofins acaba e a revenda passa a ter CBS. Sem uma regra de transição, o estoque comprado em 2026 carregaria o PIS/Cofins embutido no custo e ainda pagaria CBS na revenda, sem crédito de entrada. O crédito presumido do art. 381 corrige isso.</p>
+</div>
+</section>
+
+<section class="band" id="onde">
+<div class="wrap">
+<h2>Onde você vê o crédito</h2>
+<div class="cmp">
+<div class="box">
+<span class="tag" style="background:var(--slate)">Na nota fiscal</span>
+<div class="big" style="white-space:normal;margin-top:8px">NÃO APARECE</div>
+<p>A nota de compra de 2026 continua com o PIS/Cofins monofásico recolhido pela indústria ou importadora, e a sua revenda continua com alíquota zero. Nenhuma nota nova é emitida para o crédito.</p>
+</div>
+<div class="box">
+<span class="tag" style="background:var(--green)">Na apuração da CBS</span>
+<div class="big" style="white-space:normal;margin-top:8px;color:var(--green)">APARECE AQUI</div>
+<p>Você calcula 9,25% sobre o valor do estoque de 1º/01/2027, lança como crédito presumido até 30/06/2027 e abate a CBS a pagar em 12 parcelas mensais.</p>
+</div>
+</div>
+<h3>Exemplo (ilustrativo)</h3>
+<table>
+<tr><th>Passo</th><th style="text-align:right">Valor</th></tr>
+<tr><td>Estoque de medicamentos monofásicos em 1º/01/2027, pelo custo</td><td class="n">R$ 100.000,00</td></tr>
+<tr><td>(×) 9,25% = crédito presumido de CBS</td><td class="n">R$ 9.250,00</td></tr>
+<tr><td>(÷) 12 parcelas mensais</td><td class="n">≈ R$ 770,83/mês</td></tr>
+<tr><td>CBS do mês sobre as suas vendas</td><td class="n">R$ 2.000,00</td></tr>
+<tr class="tot"><td>CBS a pagar no mês, depois do crédito</td><td class="n">≈ R$ 1.229,17</td></tr>
+</table>
+<div class="tldr"><strong>Resumindo</strong>O imposto foi pago na fonte, embutido no preço. Na virada, ele volta para você como crédito de CBS, que aparece na sua apuração, e não na nota fiscal.</div>
+<p class="lei"><b>Base legal:</b> LC 214/2025, art. 381, caput (estoque de bens sujeitos à incidência monofásica existente em 1º/01/2027); § 2º (ato do Poder Executivo federal disciplinará a verificação do estoque); § 3º, I (9,25% sobre o estoque de bens adquiridos no País); § 4º (apuração até junho de 2027, 12 parcelas mensais e sucessivas, só compensação com a CBS); art. 27, I (extinção do débito por compensação com créditos).</p>
+</div>
+</section>
+
+<section class="band" id="split">
+<div class="wrap">
+<h2>E quando a CBS for retida no pagamento?</h2>
+<p>A LC 214/2025 prevê outra forma de retenção na fonte: o <strong>recolhimento na liquidação financeira</strong> (split payment). Nele, bancos e meios de pagamento separam e recolhem o IBS e a CBS no momento em que o pagamento é liquidado (art. 31).</p>
+<div class="why"><strong>O crédito continua valendo</strong>A compensação com créditos é uma das formas de extinguir a CBS devida (art. 27, I). No procedimento padrão do split payment, é recolhida a diferença entre o débito da nota e a parte que já foi extinta (art. 32, § 3º). A forma e o calendário do split payment ainda dependem de ato conjunto da Receita Federal e do Comitê Gestor do IBS (art. 35, § 2º). Assim que forem publicados, a mecânica será confirmada com a contabilidade.</div>
+</div>
+</section>
+
+<section class="band" id="quem">
+<div class="wrap">
+<h2>Quem tem direito</h2>
+<ul>
+<li><strong>Quem está no regime regular da CBS em 2027.</strong> Empresas do Simples Nacional, em regra, não estão.</li>
+<li><strong>Estoque de bens novos para revenda</strong>, existente em 1º/01/2027, adquiridos de empresa no Brasil ou importados (art. 381, § 1º, I).</li>
+<li><strong>Comprado de quem recolheu o imposto na fonte.</strong> Não gera crédito o bem adquirido com alíquota zero, isenção ou suspensão de PIS/Cofins (art. 381, § 1º, II). Por isso, o produto comprado de outro distribuidor, que revende com alíquota zero, em regra não gera o crédito.</li>
+<li><strong>Importou você mesmo?</strong> O crédito não é de 9,25%: é igual ao PIS/Cofins-Importação efetivamente pago, sem o adicional da Cofins-Importação (art. 381, § 3º, II).</li>
+<li><strong>Prazo:</strong> o direito de usar o crédito acaba em 5 anos (art. 383).</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="condicoes"><div class="wrap"><div class="fine"><h3>Observações</h3><ol><li>Números ilustrativos. O valor do estoque segue o custo de aquisição, conforme a forma de verificação a ser definida pelo Poder Executivo federal (art. 381, § 2º).</li><li>O crédito presumido só abate CBS. Não paga IBS nem outros tributos e não é devolvido em dinheiro (art. 381, § 4º).</li><li>Na nota da PharmaScience, o PIS/Cofins monofásico sai destacado (CST 02); na revenda do distribuidor, a operação sai com alíquota zero (CST 04). A classificação de cada operação deve ser confirmada pela contabilidade.</li><li>Conteúdo informativo. Não substitui a análise da contabilidade de cada empresa.</li></ol></div><p class="lei"><b>Referências:</b> LC 214/2025, arts. 27, 31, 32, 35, 381, 382 e 383, com alterações da LC 227/2026 (<a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">planalto.gov.br</a>); Lei 10.147/2000.</p></div></section>
+
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img alt="PharmaScience" src="logo.png"/><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+<div class="share-pop" id="sharePop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<div class="share-card">
+<h3 id="shareTitle">Compartilhar com cliente</h3>
+<p>Escolha como enviar o link desta página.</p>
+<div class="share-opts">
+<a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a id="shMail" href="#">E-mail</a>
+<a id="shIn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+<button type="button" id="shCopy">Copiar link</button>
+<button type="button" id="shImg" class="wide">Baixar imagens por etapa</button>
+</div>
+<span class="share-ok" id="shOk" aria-live="polite"></span>
+<button type="button" class="share-close" id="shClose">Fechar</button>
+</div>
+</div>
+<script>
+(function(){
+var pop=document.getElementById('sharePop'),ok=document.getElementById('shOk');
+function info(){var url=location.href.split('#')[0];var title=document.title;
+ var text='Material da PharmaScience sobre a Reforma Tributária: '+title;return{url:url,title:title,text:text}}
+function openPop(){var d=info();
+ document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url);
+ document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+encodeURIComponent(d.text+'\n\n'+d.url);
+ document.getElementById('shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(d.url);
+ ok.textContent='';pop.classList.add('open');document.getElementById('shCopy').focus()}
+function closePop(){pop.classList.remove('open')}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+ return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+ try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}document.body.removeChild(a)})}
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var d=info();
+ var touch=window.matchMedia('(pointer:coarse)').matches;
+ if(navigator.share&&touch){navigator.share({title:d.title,text:d.text,url:d.url}).catch(function(){})}else{openPop()}})});
+document.getElementById('shCopy').addEventListener('click',function(){copy(info().url).then(function(){ok.textContent='Link copiado. É só colar na mensagem.'},function(){ok.textContent=info().url})});
+document.getElementById('shClose').addEventListener('click',closePop);
+pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+})();
+</script>
+<script src="imagens.js"></script>
+</body>
+</html>
