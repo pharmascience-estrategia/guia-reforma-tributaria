@@ -44,7 +44,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 .foot img{height:38px;width:auto}
 .foot p{margin:0;font-size:14px;opacity:.85}
 @media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}.bar{justify-content:center}}
-.authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
 .author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
 .avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
 .avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
@@ -229,6 +229,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <div class="authors">
 <div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
 <div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="oscar-lopes-da-silva.png" alt="Oscar Lopes da Silva"></div><div><b>Oscar Lopes da Silva</b><small>Consultor Tributário</small><a class="li" href="https://www.linkedin.com/in/oscar-lopes-da-silva-984b55245/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
 </div>
 </div>
 </section>
@@ -272,6 +273,6 @@ pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
 })();
 </script>
-<script src="imagens.js?v=8"></script>
+<script src="imagens.js?v=9"></script>
 </body>
 </html>
