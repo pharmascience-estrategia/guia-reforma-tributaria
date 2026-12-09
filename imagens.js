@@ -14,6 +14,8 @@
     btn.parentNode.insertBefore(pdfBtn, btn);
   }
   pdfBtn.textContent = 'Baixar PDF da página';
+  var intro = pop && pop.querySelector('.share-card p');
+  if (intro) intro.textContent = 'WhatsApp, e-mail e LinkedIn enviam o PDF desta página. Para mandar só o link, use Copiar link.';
   /* No celular: botão extra para o compartilhamento do próprio aparelho */
   if (navigator.share && window.matchMedia('(pointer:coarse)').matches && !document.getElementById('shNative')) {
     var nat = document.createElement('button');
@@ -338,20 +340,61 @@
     }));
   }
 
-  function deliver(files, kind, base, n) {
-    var touch = window.matchMedia('(pointer:coarse)').matches;
-    if (touch && navigator.canShare && navigator.canShare({ files: files })) {
-      say('');
-      return navigator.share({ files: files, title: document.title }).catch(function () {});
-    }
-    function save(blob, name) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  function save(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  var touch = window.matchMedia('(pointer:coarse)').matches;
+  function canShareFiles(files) {
+    try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: files })); } catch (e) { return false; }
+  }
+  /* Botão que aparece quando o arquivo fica pronto: o toque nele abre o compartilhamento */
+  var send = document.createElement('button');
+  send.type = 'button'; send.id = 'shSend'; send.className = 'wide';
+  send.style.cssText = 'display:none;background:#00a05a;border-color:#00a05a;color:#fff';
+  btn.parentNode.insertBefore(send, btn.parentNode.firstChild);
+  var sendAction = null;
+  send.addEventListener('click', function () { if (sendAction) sendAction(); });
+  function offer(label, action) {
+    send.textContent = label; sendAction = action; send.style.display = '';
+    try { send.focus(); } catch (e) {}
+  }
+  function hideOffer() { send.style.display = 'none'; sendAction = null; }
+  function shareText() {
+    return 'Material da PharmaScience sobre a Reforma Tributária: ' + document.title + '\n' + location.href.split('#')[0];
+  }
+
+  /* Entrega: no celular, um toque em "Enviar" abre o compartilhamento do aparelho com o arquivo;
+     no computador, o arquivo é baixado (e, se veio de WhatsApp, e-mail ou LinkedIn, a conversa é aberta) */
+  function deliver(files, kind, base, n, channel) {
+    if (touch && canShareFiles(files)) {
+      var what = kind === 'pdf' ? 'o PDF' : 'as ' + files.length + ' imagens';
+      say((kind === 'pdf' ? 'PDF pronto, com ' + n + ' páginas.' : files.length + ' imagens prontas.') +
+          (channel ? ' Toque no botão verde e escolha o ' + channel.name + '.' : ' Toque no botão verde para enviar ou salvar.'));
+      offer(channel ? 'Enviar ' + what + ' pelo ' + channel.name : 'Enviar ou salvar ' + what, function () {
+        var data = { files: files, title: document.title };
+        if (channel) data.text = shareText();
+        navigator.share(data).catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          if (channel) { delete data.text; navigator.share(data).catch(function () {}); }
+        });
+      });
+      return;
     }
     if (kind === 'pdf') {
+      if (channel) {
+        say('PDF pronto, com ' + n + ' páginas. No computador, o PDF é baixado e o ' + channel.name + ' abre: é só anexar o arquivo na mensagem.');
+        offer('Baixar o PDF e abrir o ' + channel.name, function () {
+          save(files[0], files[0].name);
+          if (/^mailto:/.test(channel.link)) location.href = channel.link;
+          else window.open(channel.link, '_blank', 'noopener');
+          hideOffer();
+        });
+        return;
+      }
       save(files[0], files[0].name);
       say('PDF baixado, com ' + n + ' páginas.');
       return;
@@ -412,7 +455,12 @@
   };
 
   /* kind 'img': uma imagem PNG por etapa; kind 'pdf': um PDF horizontal, uma etapa por página */
-  function run(kind) {
+  var ready = {}, busy = false;
+  function run(kind, channel) {
+    if (busy) return;
+    hideOffer();
+    if (ready[kind]) { var r = ready[kind]; deliver(r.files, kind, r.base, r.total, channel); return; }
+    busy = true;
     btn.disabled = pdfBtn.disabled = true;
     say(kind === 'pdf' ? 'Preparando o PDF…' : 'Preparando as imagens…');
     var base = slug(document.title), host, doc, total = 0, frames = [];
@@ -470,8 +518,10 @@
     }).then(function (files) {
       if (host) host.remove();
       frames.forEach(function (f) { f.remove(); });
-      return deliver(files, kind, base, total);
-    }).then(function () { btn.disabled = pdfBtn.disabled = false; }, function () {
+      ready[kind] = { files: files, base: base, total: total };
+      return deliver(files, kind, base, total, channel);
+    }).then(function () { busy = false; btn.disabled = pdfBtn.disabled = false; }, function () {
+      busy = false;
       if (host) host.remove();
       frames.forEach(function (f) { f.remove(); });
       pop.classList.add('open');
@@ -481,4 +531,13 @@
   }
   btn.addEventListener('click', function () { run('img'); });
   pdfBtn.addEventListener('click', function () { run('pdf'); });
+  /* WhatsApp, e-mail e LinkedIn enviam o PDF da página */
+  [['shWa', 'WhatsApp'], ['shMail', 'e-mail'], ['shIn', 'LinkedIn']].forEach(function (c) {
+    var a = document.getElementById(c[0]);
+    if (!a) return;
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      run('pdf', { name: c[1], link: a.href });
+    }, true);
+  });
 })();
