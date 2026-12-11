@@ -1,4 +1,4 @@
-/* Baixar PDF e imagens por etapa: monta telas horizontais (1600x900), uma por
+/* Baixar PDF e imagens por etapa: monta telas horizontais (1600x900) no computador ou verticais (1080x1920) no celular, uma por
    etapa da página. O PDF reúne todas as etapas, uma por página; as imagens saem
    em conjunto (zip no computador, compartilhamento de arquivos no celular). */
 (function () {
@@ -25,9 +25,18 @@
   var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   var ZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
   var PDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-  var W = 1600, H = 900, PADX = 80, BODY_TOP = 118, BODY_BOT = 74;
+  /* Celular: PDF e imagens na vertical (ocupam a tela em pé). Computador e tablet: horizontal */
+  var VERT = (function () {
+    try {
+      var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      var small = Math.min(screen.width, screen.height) < 600;
+      return !!(coarse && small) || /iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent);
+    } catch (e) { return false; }
+  })();
+  var W = VERT ? 1080 : 1600, H = VERT ? 1920 : 900, PADX = VERT ? 60 : 80,
+      BODY_TOP = VERT ? 150 : 118, BODY_BOT = VERT ? 130 : 74;
   var CW = W - 2 * PADX, CH = H - BODY_TOP - BODY_BOT;
-  var BASE = 1080, MAXS = 1.3, MINS = 1.1;
+  var BASE = VERT ? 680 : 1080, MAXS = VERT ? 1.42 : 1.3, MINS = VERT ? 1.3 : 1.1;
 
   function load(src, test) {
     if (test()) return Promise.resolve();
@@ -89,6 +98,13 @@
       '.sl-site{display:block;margin:0 0 26px;padding:18px 22px;border-radius:16px;background:#161f78;color:#fff;text-decoration:none}' +
       '.sl-site small{display:block;font-size:15px;color:#bfe9fb;margin-bottom:4px}' +
       '.sl-site span{font-size:24px;font-weight:800;text-decoration:underline}';
+    if (VERT) st.textContent +=
+      '.sl-head{top:36px;height:84px}.sl-head img{height:56px}.sl-head .t{display:none}' +
+      '.sl-step{padding:10px 24px;font-size:24px}' +
+      '.sl-foot{bottom:30px;flex-direction:column;align-items:center;gap:6px;font-size:21px}' +
+      '.sl-in .authors,.sl-menu.three.people{grid-template-columns:1fr!important}' +
+      '.sl-menu.three{grid-template-columns:repeat(2,minmax(0,1fr))}' +
+      '.sl-menu.three.people li{padding:18px 20px}.sl-menu.three.people b{font-size:22px}.sl-menu.three.people p{font-size:16px}';
     document.head.appendChild(st);
   }
 
@@ -186,8 +202,11 @@
       if (h <= limit) { cur = next; return; }
       /* tela atual ainda vazia demais: aceita apertar um pouco em vez de abrir outra quase vazia */
       if (measure(host, cur) < limit * 0.5 && h <= limit * 1.45) { cur = next; return; }
+      /* título não fica sozinho no fim da tela: desce junto com o bloco seguinte */
+      var carry = [];
+      while (cur.length > 1 && /^H[1-6]$/.test(cur[cur.length - 1].tagName)) carry.unshift(cur.pop());
       out.push(cur);
-      cur = title ? [contHead(), b] : [b];
+      cur = (title && !carry.length ? [contHead()] : []).concat(carry, [b]);
     });
     if (cur.length) out.push(cur);
     /* sobra pequena no fim: junta com a tela anterior */
@@ -300,7 +319,7 @@
       if (pp.url) { var a = el('a', 'lk', 'in  Seguir no LinkedIn'); a.href = pp.url; d.appendChild(a); }
       li.appendChild(d); ul.appendChild(li);
     });
-    if (people.length > 2) ul.className = 'sl-menu three';
+    if (people.length > 2) ul.className = 'sl-menu three people';
     nodes.push(ul);
     var more = el('p', 'sl-more');
     var site = el('a', '', 'Acompanhe novidades');
@@ -589,7 +608,7 @@
       if (!total) throw new Error('sem telas');
       {
         if (kind === 'pdf') {
-          doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
+          doc = new window.jspdf.jsPDF({ orientation: VERT ? 'portrait' : 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
           doc.setProperties({ title: tgt ? tgt.title : document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
         }
         var files = [], idx = 0, chain = Promise.resolve();
@@ -599,7 +618,7 @@
             say((kind === 'pdf' ? 'Montando a página ' : 'Gerando a imagem ') + (i + 1) + ' de ' + total + '…');
             return getCanvas(i).then(function (c) {
               if (kind === 'pdf') {
-                if (i > 0) doc.addPage([W, H], 'landscape');
+                if (i > 0) doc.addPage([W, H], VERT ? 'portrait' : 'landscape');
                 doc.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H, undefined, 'FAST');
                 (c.__links || []).forEach(function (l) { doc.link(l.x, l.y, l.w, l.h, { url: l.url }); });
                 c.width = c.height = 0;
