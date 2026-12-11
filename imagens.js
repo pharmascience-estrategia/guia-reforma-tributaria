@@ -586,7 +586,7 @@
     run('pdf', { name: 'WhatsApp', link: 'https://wa.me/?text=' + encodeURIComponent(shareText()) });
   });
 
-  /* Botão flutuante "Compartilhar com cliente": aparece quando o leitor chega ao fim do conteúdo */
+  /* Botão flutuante "Compartilhar com cliente": aparece quando o botão do topo sai da tela */
   (function () {
     var top = document.querySelector('[data-share]');
     var end = document.getElementById('redacao') || document.querySelector('footer');
@@ -611,9 +611,8 @@
       fab.tabIndex = on ? 0 : -1;
     }
     function check() {
-      var r = end.getBoundingClientRect();
-      var nearEnd = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 40;
-      show(r.top < window.innerHeight * 0.9 || nearEnd);
+      /* aparece assim que o botão do topo sai da tela e fica até o fim da página */
+      show(top.getBoundingClientRect().bottom < 0);
     }
     window.addEventListener('scroll', check, { passive: true });
     window.addEventListener('resize', check);
