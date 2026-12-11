@@ -585,4 +585,38 @@
   pdfBtn.addEventListener('click', function () {
     run('pdf', { name: 'WhatsApp', link: 'https://wa.me/?text=' + encodeURIComponent(shareText()) });
   });
+
+  /* Botão flutuante "Compartilhar com cliente": aparece quando o leitor chega ao fim do conteúdo */
+  (function () {
+    var top = document.querySelector('[data-share]');
+    var end = document.getElementById('redacao') || document.querySelector('footer');
+    if (!top || !end || window.self !== window.top) return;
+    var css = document.createElement('style');
+    css.textContent = '.fab-share{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:#161f78;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(22,31,120,.35),0 0 0 3px rgba(11,188,240,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}' +
+      '.fab-share.on{opacity:1;transform:none;pointer-events:auto}.fab-share:hover,.fab-share:focus-visible{background:#0bbcf0;color:#161f78;outline:none}.fab-share svg{width:20px;height:20px;flex:none}' +
+      '@media(max-width:600px){.fab-share{left:16px;right:16px;justify-content:center}}' +
+      'body>footer,footer.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}' +
+      '.fab-share.on{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 3px #0bbcf0}' +
+      '@media(prefers-reduced-motion:reduce){.fab-share{transition:none}}';
+    document.head.appendChild(css);
+    var fab = document.createElement('button');
+    fab.type = 'button'; fab.className = 'fab-share';
+    fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-hidden', 'true'); fab.tabIndex = -1;
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar com cliente</span>';
+    fab.addEventListener('click', function () { top.click(); });
+    document.body.appendChild(fab);
+    function show(on) {
+      fab.classList.toggle('on', on);
+      fab.setAttribute('aria-hidden', on ? 'false' : 'true');
+      fab.tabIndex = on ? 0 : -1;
+    }
+    function check() {
+      var r = end.getBoundingClientRect();
+      var nearEnd = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 40;
+      show(r.top < window.innerHeight * 0.9 || nearEnd);
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  })();
 })();
