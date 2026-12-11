@@ -556,9 +556,9 @@
   /* Página inicial: um botão "Compartilhar com cliente" em cada material liberado */
   if (isHome()) {
     var st = document.createElement('style');
-    st.textContent = '.cardbox{display:flex;flex-direction:column;gap:10px;min-width:0}.cardbox>.card{flex:1}' +
-      '.card-share{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #161f78;background:#fff;color:#161f78;font:inherit;font-size:15px;font-weight:800;cursor:pointer}' +
-      '.card-share:hover,.card-share:focus-visible{background:#161f78;color:#fff;outline:none}.card-share svg{width:18px;height:18px;flex:none}';
+    st.textContent = '.cardbox{position:relative;display:flex;flex-direction:column;min-width:0}.cardbox>.card{flex:1}' +
+      '.card-share{position:absolute;top:18px;right:18px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #161f78;background:#fff;color:#161f78;cursor:pointer;box-shadow:0 4px 12px rgba(22,31,120,.15)}' +
+      '.card-share:hover,.card-share:focus-visible{background:#161f78;color:#fff;outline:none}.card-share svg{width:20px;height:20px;flex:none}';
     document.head.appendChild(st);
     var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
     document.querySelectorAll('main > .cards > a.card[href]').forEach(function (card) {
@@ -573,7 +573,8 @@
       b.type = 'button'; b.className = 'card-share';
       b.setAttribute('aria-haspopup', 'dialog');
       b.setAttribute('aria-label', 'Compartilhar com cliente: ' + t.title);
-      b.innerHTML = icon + '<span>Compartilhar com cliente</span>';
+      b.innerHTML = icon;
+      b.title = 'Compartilhar com cliente';
       b.addEventListener('click', function () {
         setTarget(t);
         pop.classList.add('open');
