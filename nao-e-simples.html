@@ -256,36 +256,7 @@ pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
 })();
 </script>
-<script>
-/* Comprovante: no celular, envia o PDF pelo compartilhamento do aparelho (WhatsApp); no computador, baixa */
-(function () {
-  var links = document.querySelectorAll('a.btn-dl');
-  if (!links.length || !window.matchMedia('(pointer:coarse)').matches || !navigator.share || !navigator.canShare) return;
-  var name = 'Comprovante-PharmaScience-NAO-optante-Simples-Nacional.pdf', file = null;
-  fetch(links[0].getAttribute('href')).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
-    if (!b) return;
-    var f = new File([b], name, { type: 'application/pdf' });
-    try { if (!navigator.canShare({ files: [f] })) return; } catch (e) { return; }
-    file = f;
-    links.forEach(function (a) {
-      var t = a.lastChild; if (t && t.nodeType === 3) t.nodeValue = 'Enviar comprovante pelo WhatsApp';
-      a.setAttribute('aria-label', 'Enviar o comprovante de que a PharmaScience não é Simples Nacional');
-    });
-  }).catch(function () {});
-  links.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (!file) return; /* sem suporte: segue o download normal */
-      e.preventDefault();
-      navigator.share({ files: [file], title: 'Comprovante: PharmaScience NÃO é Simples Nacional',
-        text: 'Comprovante da Receita Federal: a PharmaScience NÃO é optante pelo Simples Nacional.\n' + location.href.split('#')[0] })
-        .catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          navigator.share({ files: [file] }).catch(function () { location.href = a.href; });
-        });
-    });
-  });
-})();
-</script>
+<script src="comprovante.js?v=1"></script>
 <script src="imagens.js?v=9"></script>
 </body>
 </html>
