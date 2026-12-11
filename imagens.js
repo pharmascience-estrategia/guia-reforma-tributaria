@@ -48,7 +48,7 @@
     var st = document.createElement('style');
     st.id = 'slCss';
     st.textContent =
-      '.sl-host{position:absolute;left:-30000px;top:0;width:' + W + 'px}' +
+      '.sl-host{position:absolute;left:-30000px;top:0;width:' + W + 'px;-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
       '.sl{width:' + W + 'px;height:' + H + 'px;background:#fff;position:relative;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:#141a3d}' +
       '.sl-stripe{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%)}' +
       '.sl-head{position:absolute;left:' + PADX + 'px;right:' + PADX + 'px;top:28px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #e2e6f0}' +
@@ -311,20 +311,23 @@
   }
 
   /* Abre uma página liberada em segundo plano e usa o mesmo gerador dentro dela */
-  function openPage(href) {
+  function openPage(href, full) {
     return new Promise(function (res) {
       var f = document.createElement('iframe');
       f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
       f.style.cssText = 'position:absolute;left:-30000px;top:0;width:1280px;height:900px;border:0';
       var done = false;
       function fail() { if (!done) { done = true; f.remove(); res(null); } }
-      var t = setTimeout(fail, 45000);
+      var t = setTimeout(fail, full ? 120000 : 45000);
       f.onload = function () {
         var tries = 0;
         (function wait() {
           var ex = f.contentWindow && f.contentWindow.__psExport;
           if (ex) {
-            ex.prepare().then(function (n) { clearTimeout(t); done = true; res({ frame: f, ex: ex, count: n }); }, fail);
+            (full ? ex.prepareFull() : ex.prepare()).then(function (n) {
+              if (!n) return fail();
+              clearTimeout(t); done = true; res({ frame: f, ex: ex, count: n });
+            }, fail);
           } else if (++tries < 100) setTimeout(wait, 100); else fail();
         })();
       };
@@ -434,7 +437,13 @@
     var l = [load(H2C, function () { return !!window.html2canvas; })];
     if (kind === 'pdf') l.push(load(PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); }));
     if (kind === 'img') l.push(load(ZIP, function () { return !!window.JSZip; }));
-    return Promise.all(l).then(function () { return document.fonts && document.fonts.ready; });
+    return Promise.all(l).then(function () {
+      /* carrega antes todos os pesos da fonte usados nas telas, para medir e desenhar com a mesma letra */
+      if (!document.fonts || !document.fonts.load) return;
+      return Promise.all(['400', '600', '700', '800'].map(function (w) {
+        return document.fonts.load(w + ' 16px Figtree').catch(function () {});
+      })).then(function () { return document.fonts.ready; });
+    });
   }
   function newHost() {
     addCss();
@@ -444,6 +453,22 @@
     document.body.appendChild(h);
     return h;
   }
+  /* Encaixa o conteúdo na área da tela: mede sem escala e reduz o que for preciso */
+  function fit(inn) {
+    inn.style.transform = 'none';
+    var h = Math.max(inn.scrollHeight, inn.getBoundingClientRect().height, 1);
+    var w = Math.max(inn.scrollWidth, BASE);
+    var sc = Math.min(MAXS, CW / w, CH / h);
+    inn.style.transform = 'scale(' + sc + ')';
+    return sc;
+  }
+  function linksOf(f) {
+    var fr = f.getBoundingClientRect();
+    return Array.prototype.map.call(f.querySelectorAll('a[href]'), function (a) {
+      var r = a.getBoundingClientRect();
+      return { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, url: a.href };
+    }).filter(function (l) { return l.w > 0 && l.h > 0 && /^https?:/.test(l.url); });
+  }
   /* Desenha uma tela (numeração do conjunto inteiro) e devolve o canvas, com as áreas de link */
   function draw(host, s, idx, total, scale) {
     var f = frame(s, idx, total);
@@ -451,15 +476,29 @@
     var inn = f.querySelector('.sl-in');
     var sc = Math.min(MAXS, CW / BASE, CH / inn.scrollHeight);
     inn.style.transform = 'scale(' + sc + ')';
+    var links = [];
     return waitImgs(f).then(function () {
-      var fr = f.getBoundingClientRect();
-      var links = Array.prototype.map.call(f.querySelectorAll('a[href]'), function (a) {
-        var r = a.getBoundingClientRect();
-        return { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, url: a.href };
-      }).filter(function (l) { return l.w > 0 && l.h > 0 && /^https?:/.test(l.url); });
       return window.html2canvas(f, {
         scale: scale, width: W, height: H, backgroundColor: '#ffffff', useCORS: true, logging: false,
-        ignoreElements: function (e) { return e.tagName === 'VIDEO' || e.tagName === 'IFRAME'; }
+        ignoreElements: function (e) { return e.tagName === 'VIDEO' || e.tagName === 'IFRAME'; },
+        /* Mede de novo na cópia que vai virar imagem: se a fonte ou o celular (ajuste automático de texto)
+           mudarem a quebra das linhas, a escala é refeita ali e o conteúdo nunca sai da tela */
+        onclone: function (doc, cf) {
+          var root = doc.documentElement.style;
+          root.webkitTextSizeAdjust = root.textSizeAdjust = '100%';
+          var ci = cf.querySelector('.sl-in');
+          if (ci) {
+            ci.style.transform = 'none';
+            var h = Math.max(ci.scrollHeight, ci.offsetHeight), w = Math.max(ci.scrollWidth, BASE);
+            var s2 = Math.min(MAXS, CW / w, CH / h) * 0.985;
+            ci.style.transform = 'scale(' + s2 + ')';
+          }
+          var fr = cf.getBoundingClientRect();
+          links = Array.prototype.map.call(cf.querySelectorAll('a[href]'), function (a) {
+            var r = a.getBoundingClientRect();
+            return { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, url: a.href };
+          }).filter(function (l) { return l.w > 0 && l.h > 0 && /^https?:/.test(l.url); });
+        }
       }).then(function (c) { c.__links = links; return c; });
     }).then(function (c) { host.removeChild(f); return c; });
   }
@@ -473,8 +512,49 @@
         return mine.slides.length;
       });
     },
-    render: function (i, idx, total, scale) { return draw(mine.host, mine.slides[i], idx, total, scale); }
+    render: function (i, idx, total, scale) { return draw(mine.host, mine.slides[i], idx, total, scale); },
+    /* conjunto completo desta página (inclusive as páginas que ela junta e a Redação),
+       montado numa cópia da página com largura de computador */
+    prepareFull: function () {
+      return libsFor('none').then(function () {
+        var host = newHost(), frames = [];
+        return collect(host, frames, null).then(function (list) {
+          full = { host: host, list: list, frames: frames };
+          return list.length;
+        });
+      });
+    },
+    renderFull: function (i, idx, total, scale) { return full.list[i](idx, total, scale); }
   };
+  var full = null;
+
+  /* Lista de telas: cada item desenha uma tela e devolve o canvas */
+  function collect(host, frames, href) {
+    var parts = href ? [{ page: href }] : isHome() ? homeParts(host) : [{ slides: plan(host) }];
+    parts.push({ slides: followSlide(host) });
+    var opening = Promise.resolve();
+    parts.forEach(function (p) {
+      if (!p.page) return;
+      opening = opening.then(function () {
+        say('Juntando o conteúdo das páginas liberadas…');
+        return openPage(p.page).then(function (r) { if (r) { frames.push(r.frame); p.ext = r; } });
+      });
+    });
+    return opening.then(function () {
+      var list = [];
+      parts.forEach(function (p) {
+        if (p.page) {
+          if (!p.ext) return;
+          for (var k = 0; k < p.ext.count; k++) (function (k) {
+            list.push(function (i, total, scale) { return p.ext.ex.render(k, i, total, scale); });
+          })(k);
+        } else p.slides.forEach(function (s) {
+          list.push(function (i, total, scale) { return draw(host, s, i, total, scale); });
+        });
+      });
+      return list;
+    });
+  }
 
   /* kind 'img': uma imagem PNG por etapa; kind 'pdf': um PDF horizontal, uma etapa por página */
   var ready = {}, busy = false;
@@ -490,19 +570,24 @@
     var scale = kind === 'pdf' ? 1.5 : 1;
     libsFor(kind).then(function () {
       host = newHost();
-      var parts = tgt ? [{ page: tgt.href }] : isHome() ? homeParts(host) : [{ slides: plan(host) }];
-      parts.push({ slides: followSlide(host) });
-      var opening = Promise.resolve();
-      parts.forEach(function (p) {
-        if (!p.page) return;
-        opening = opening.then(function () {
-          say('Juntando o conteúdo das páginas liberadas…');
-          return openPage(p.page).then(function (r) { if (r) { frames.push(r.frame); p.ext = r; } });
-        });
+      /* As telas são montadas numa cópia oculta da página com largura de computador:
+         assim o celular não aplica o layout de tela pequena (nem aumenta letras) no PDF */
+      say('Montando as telas…');
+      return openPage(tgt ? tgt.href : location.href.split('#')[0], true).then(function (r) {
+        if (r) {
+          frames.push(r.frame);
+          var list = [];
+          for (var k = 0; k < r.count; k++) (function (k) {
+            list.push(function (i, total, scale) { return r.ex.renderFull(k, i, total, scale); });
+          })(k);
+          return list;
+        }
+        return collect(host, frames, tgt ? tgt.href : null);
       });
-      return opening.then(function () {
-        parts = parts.filter(function (p) { return !p.page || p.ext; });
-        parts.forEach(function (p) { total += p.page ? p.ext.count : p.slides.length; });
+    }).then(function (list) {
+      total = list.length;
+      if (!total) throw new Error('sem telas');
+      {
         if (kind === 'pdf') {
           doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true });
           doc.setProperties({ title: tgt ? tgt.title : document.title, author: 'PharmaScience', subject: 'Guia de Oportunidades da Reforma Tributária', creator: 'PharmaScience' });
@@ -526,18 +611,12 @@
             });
           });
         }
-        parts.forEach(function (p) {
-          if (p.page) {
-            for (var k = 0; k < p.ext.count; k++) (function (k) {
-              add(function (i) { return p.ext.ex.render(k, i, total, scale); });
-            })(k);
-          } else p.slides.forEach(function (s) { add(function (i) { return draw(host, s, i, total, scale); }); });
-        });
+        list.forEach(function (fn) { add(function (i) { return fn(i, total, scale); }); });
         return chain.then(function () {
           if (kind === 'pdf') return [new File([doc.output('blob')], base + '.pdf', { type: 'application/pdf' })];
           return files;
         });
-      });
+      }
     }).then(function (files) {
       if (host) host.remove();
       frames.forEach(function (f) { f.remove(); });
@@ -619,7 +698,7 @@
     css.textContent = '.fab-share{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:#161f78;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(22,31,120,.35),0 0 0 3px rgba(11,188,240,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}' +
       '.fab-share.on{opacity:1;transform:none;pointer-events:auto}.fab-share:hover,.fab-share:focus-visible{background:#0bbcf0;color:#161f78;outline:none}.fab-share svg{width:20px;height:20px;flex:none}' +
       '@media(max-width:600px){.fab-share{left:16px;right:16px;justify-content:center}}' +
-      'body>footer,footer.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}' +
+      'body.has-fab>footer,body.has-fab footer.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}' +
       '.fab-share.on{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 3px #0bbcf0}' +
       '@media(prefers-reduced-motion:reduce){.fab-share{transition:none}}';
     document.head.appendChild(css);
@@ -627,8 +706,22 @@
     fab.type = 'button'; fab.className = 'fab-share';
     fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-hidden', 'true'); fab.tabIndex = -1;
     fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar com cliente</span>';
+    /* depois que a pessoa compartilhou uma vez, o botão flutuante some (nesta visita) */
+    var KEY = 'ps-shared:' + location.pathname, done = false;
+    try { done = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (done) return;
+    document.body.classList.add('has-fab');
     fab.addEventListener('click', function () { top.click(); });
     document.body.appendChild(fab);
+    document.addEventListener('click', function (ev) {
+      if (done || !ev.target.closest || !ev.target.closest('[data-share], .card-share, .fab-share')) return;
+      done = true;
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      show(false);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      setTimeout(function () { fab.remove(); document.body.classList.remove('has-fab'); }, 300);
+    }, true);
     function show(on) {
       fab.classList.toggle('on', on);
       fab.setAttribute('aria-hidden', on ? 'false' : 'true');
