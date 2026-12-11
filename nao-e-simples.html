@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A PharmaScience é do Simples Nacional? Não: é Lucro Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#141a3d;--mute:#5a6178;--line:#e2e6f0;--card:#f3f6fb;--red:#e6261f;--navy:#161f78;--cyan:#0bbcf0;--slate:#3a4470;--blue:#161f78;--green:#00a05a;--amber:#0bbcf0;--grad:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%);--grad2:linear-gradient(135deg,#161f78,#0bbcf0)}
+.stripe{height:8px;background:var(--grad)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--mute);font-weight:600}
+.home{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.home:hover,.home:focus-visible{border-color:var(--navy)}
+h1,h2{color:var(--navy)}
+section{border-top:0!important;position:relative}
+section::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.dot{background:var(--grad2)!important;color:#fff!important;box-shadow:0 4px 12px rgba(22,31,120,.25)}
+.tldr{background:var(--navy)!important;position:relative;overflow:hidden;border:0}
+.tldr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+.qh{font-size:22px;color:var(--navy);margin:28px 0 10px}
+.q{position:relative;background:#fff;border-radius:18px;padding:3px;background-image:var(--grad);margin:0 0 16px;box-shadow:0 8px 24px rgba(22,31,120,.12)}
+.q p{margin:0;background:#fff;border-radius:15px;padding:22px 24px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.q strong{color:var(--cyan);white-space:nowrap}
+.foot{background:var(--navy);color:#fff;padding:28px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:40px;width:auto}
+.foot p{margin:0;font-size:14px;opacity:.85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:15px;color:var(--mute)}
+.tldr{background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px;margin:22px 0;font-size:18px}
+.tldr strong{display:block;font-size:14px;opacity:.85;margin-bottom:4px}
+section{border-top:1px solid var(--line)}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.why{border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0}
+.why strong:first-child{display:block;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmp .box{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.big{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1;margin:4px 0 6px;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+tr.tot td{border-bottom:0;font-weight:800}
+.check{padding-left:22px}.check li{list-style:none;position:relative}
+.check li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+a{color:var(--blue)}
+.lei{break-inside:avoid;font-size:13px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.lei b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kpi a{color:inherit;text-decoration:none}
+.kpi{border-radius:18px;padding:3px;background-image:var(--grad)}
+.kpi div{background:#fff;border-radius:15px;padding:20px 22px;height:100%}
+.kpi b{display:block;font-size:clamp(40px,7vw,60px);line-height:1;font-weight:800;color:var(--navy)}
+.kpi span{display:block;margin-top:8px;font-size:16px;color:var(--ink)}
+.kpi small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.rate{width:100%;margin:10px 0 4px}
+.rate td,.rate th{padding:8px 6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:6px;margin:16px 0}
+.node{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.node b{display:block;color:var(--navy);font-size:16px}
+.node span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.arrow{display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:22px}
+.code{display:inline-block;font-weight:800;color:#fff;background:var(--navy);border-radius:8px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.code.z{background:var(--green)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ben .box{margin:0}
+.ben h3{margin:0 0 6px;color:var(--navy)}
+.fine{font-size:12.5px;line-height:1.55;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.fine h3{font-size:13px;margin:0 0 6px;color:var(--ink)}
+.fine ol{margin:0;padding-left:18px}.fine li{margin-bottom:4px}
+.fine b{color:var(--ink);font-weight:600}
+.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.author{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:16px 18px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;padding:3px;background:var(--grad)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover}
+.author b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.author small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:#0a66c2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.li:hover,.li:focus-visible{background:var(--navy)}
+@media(max-width:600px){.authors{grid-template-columns:minmax(0,1fr)}}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{background:#0bbcf0;color:#161f78;outline:none}
+.share-btn svg{width:18px;height:18px;flex:none}
+.brand .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-pop{position:fixed;inset:0;background:rgba(20,26,61,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.share-pop.open{display:flex}
+.share-card{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.share-pop{align-items:center}}
+.share-card h3{margin:0 0 4px;color:#161f78;font-size:20px}
+.share-card p{margin:0 0 14px;color:#5a6178;font-size:14px}
+.share-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share-opts a,.share-opts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid #e2e6f0;background:#fff;color:#141a3d;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.share-opts a:hover,.share-opts button:hover{border-color:#161f78}
+.share-close{margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:#5a6178;font:inherit;font-weight:700;cursor:pointer}
+.share-ok{display:block;min-height:20px;margin-top:8px;text-align:center;color:#00a05a;font-weight:700;font-size:14px}
+.share-opts .wide{grid-column:1/-1;background:#161f78;color:#fff;border-color:#161f78}
+.share-opts .wide:hover{background:#0bbcf0;color:#161f78;border-color:#0bbcf0}
+@media(max-width:600px){.cmp,.hero,.ben,.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:28px}.big{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="brand"><img alt="PharmaScience" src="logo.png"/><span>Reforma Tributária · PharmaScience no regime regular</span><span class="tools"><button type="button" class="share-btn" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar com cliente</button><a class="home" href="index.html">← Início</a></span></div>
+<header class="band">
+<div class="wrap">
+<span class="tag" style="background:var(--navy)">Respondendo a pergunta</span>
+<h1>A PharmaScience é do Simples Nacional? Não: é Lucro Real, e isso é bom para você</h1>
+<p class="lead"><strong>A PharmaScience é Lucro Real e NÃO é Simples Nacional</strong>, como mostra a consulta da Receita Federal abaixo. Por isso, está no regime regular do IBS e da CBS. Na prática, a nota que você recebe da PharmaScience traz o IBS e a CBS destacados, e é esse valor que vira crédito para você. Comprando de um fornecedor do Simples Nacional, o crédito pode ser bem menor.</p>
+<div class="hero">
+<div class="kpi"><div><b>Crédito cheio</b><span>do IBS e da CBS destacados na nota da PharmaScience</span><small>LC 214/2025, art. 47, caput, I</small></div></div>
+<div class="kpi"><div><b>Crédito limitado</b><span>na compra de fornecedor do Simples que recolhe pelo DAS</span><small>LC 214/2025, art. 47, § 9º, II</small></div></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="comprovacao">
+<div class="wrap">
+<h2>Comprovação: consulta da Receita Federal</h2>
+<div class="cmp">
+<div class="box"><span class="tag" style="background:var(--green)">PharmaScience</span><div class="big" style="white-space:normal;margin-top:8px;color:var(--green)">LUCRO REAL</div><p>Regime de tributação da PharmaScience Indústria Farmacêutica S.A., CNPJ 25.773.037/0001-83.</p></div>
+<div class="box"><span class="tag" style="background:var(--navy)">Simples Nacional</span><div class="big" style="white-space:normal;margin-top:8px">NÃO OPTANTE</div><p>Não é optante pelo Simples Nacional nem enquadrada no SIMEI, conforme a Consulta Optantes da Receita Federal de 11/12/2026.</p></div>
+</div>
+<figure style="margin:18px 0 0;border:1px solid var(--line,#e2e6f0);border-radius:16px;padding:12px;background:#fff">
+<img src="comprovante-simples-nacional.png" alt="Consulta Optantes da Receita Federal: PharmaScience Indústria Farmacêutica S.A., CNPJ 25.773.037/0001-83, não optante pelo Simples Nacional e não enquadrada no SIMEI" style="display:block;width:100%;height:auto;border-radius:8px">
+<figcaption class="lei" style="margin-top:8px">Consulta Optantes do Portal do Simples Nacional (Receita Federal), em 11/12/2026. <a href="comprovante-simples-nacional-pharmascience.pdf" download>Baixar o comprovante em PDF</a>.</figcaption>
+</figure>
+<div class="why"><strong>Por que aparece “Não optante” no regime regular do IBS e da CBS?</strong>Essa linha é para empresas do Simples que escolhem recolher o IBS e a CBS por fora do Simples (art. 41, § 3º). Como a PharmaScience não é do Simples, ela não precisa fazer essa opção: já está no regime regular.</div>
+</div>
+</section>
+
+<section class="band" id="por-que">
+<div class="wrap">
+<h2>Por que isso importa para o cliente</h2>
+<p>Na Reforma Tributária, o imposto que você paga na compra volta como crédito para abater o imposto da sua venda. Quanto maior o crédito, menor o imposto que você recolhe e menor o seu custo real.</p>
+<div class="cmp">
+<div class="box">
+<span class="tag" style="background:var(--green)">Comprando da PharmaScience</span>
+<div class="big" style="white-space:normal;margin-top:8px;color:var(--green)">CRÉDITO CHEIO</div>
+<p>A PharmaScience está no regime regular: destaca o IBS e a CBS na nota e recolhe esses tributos. Assim que o débito é extinto, você se credita do valor destacado (art. 47, caput, I).</p>
+</div>
+<div class="box">
+<span class="tag" style="background:var(--slate)">Comprando de fornecedor do Simples</span>
+<div class="big" style="white-space:normal;margin-top:8px">CRÉDITO MENOR</div>
+<p>Quando o fornecedor do Simples recolhe o IBS e a CBS dentro do Simples, o seu crédito fica limitado ao que ele deve por meio desse regime, e não ao valor cheio (art. 47, § 9º, II). A diferença vira custo para você.</p>
+</div>
+</div>
+<div class="tldr"><strong>Resumindo</strong>Mesmo preço na nota não quer dizer mesmo custo. Comprando da PharmaScience, o IBS e a CBS da nota voltam inteiros como crédito.</div>
+</div>
+</section>
+
+<section class="band" id="exemplo">
+<div class="wrap">
+<h2>Exemplo (ilustrativo)</h2>
+<p>Duas compras com o mesmo preço, de fornecedores em regimes diferentes. Valores hipotéticos, só para comparar.</p>
+<table>
+<tr><th>Compra de R$ 1.000,00</th><th style="text-align:right">PharmaScience (regime regular)</th><th style="text-align:right">Fornecedor do Simples</th></tr>
+<tr><td>IBS e CBS que viram crédito para você</td><td class="n">R$ 100,00</td><td class="n">R$ 40,00</td></tr>
+<tr><td>Imposto que fica como custo</td><td class="n">R$ 0,00</td><td class="n">R$ 60,00</td></tr>
+<tr class="tot"><td>Custo real da compra</td><td class="n">R$ 900,00</td><td class="n">R$ 960,00</td></tr>
+</table>
+<p class="lei">Valores hipotéticos. Medicamentos podem ter alíquota reduzida em 60% ou alíquota zero de IBS e CBS; nesses casos o valor destacado é menor, mas a regra do crédito é a mesma.</p>
+</div>
+</section>
+
+<section class="band" id="como-saber">
+<div class="wrap">
+<h2>Como saber o regime de um fornecedor</h2>
+<ol>
+<li><strong>É do Simples Nacional?</strong> Acesse o <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/">Portal do Simples Nacional</a>, entre em “Consulta Optantes” e informe o CNPJ. Veja a linha “Situação no Simples Nacional”. A consulta é pública e gratuita.</li>
+<li><strong>Confira na nota fiscal.</strong> No XML ou no DANFE da NF-e, o campo CRT (Código de Regime Tributário) do emitente mostra: <strong>1</strong> = Simples Nacional; <strong>2</strong> = Simples Nacional com excesso de sublimite; <strong>3</strong> = Regime Normal (Lucro Real ou Lucro Presumido); <strong>4</strong> = MEI. A nota da PharmaScience sai com CRT 3.</li>
+<li><strong>É Lucro Real ou Lucro Presumido?</strong> A Receita não tem consulta pública que mostre isso, e o CRT 3 vale para os dois. Para confirmar, peça ao fornecedor uma declaração do regime de tributação, assinada pelo contador.</li>
+</ol>
+<p class="lei">Para o crédito de IBS e CBS, o que conta é o fornecedor estar fora do Simples, no regime regular. Lucro Real e Lucro Presumido são regimes do Imposto de Renda e, nos dois casos, a empresa está no regime regular do IBS e da CBS.</p>
+</div>
+</section>
+
+<section class="band" id="quem">
+<div class="wrap">
+<h2>O que mais vale saber</h2>
+<ul>
+<li><strong>O crédito é de quem está no regime regular.</strong> Para aproveitar o crédito, o seu negócio também precisa estar no regime regular do IBS e da CBS. Quem é do Simples e recolhe pelo DAS, em regra, não se credita.</li>
+<li><strong>Empresa do Simples pode optar pelo regime regular.</strong> A LC 214/2025 permite que o optante pelo Simples recolha o IBS e a CBS pelo regime regular (art. 41, § 3º). Nesse caso, quem compra dele se credita pelo valor destacado.</li>
+<li><strong>O crédito presumido de 9,25% do estoque</strong> também depende de o seu negócio estar no regime regular da CBS em 2027 (art. 381). Veja o material “Estoque 2026→2027”.</li>
+<li><strong>Na hora de comparar fornecedores</strong>, compare o custo depois do crédito, e não só o preço da nota.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="condicoes"><div class="wrap"><div class="fine"><h3>Observações</h3><ol><li>Exemplo com valores hipotéticos, só para comparar os regimes. O crédito real depende das alíquotas de cada produto e do regime do seu negócio.</li><li>O crédito é apropriado quando o IBS e a CBS destacados são extintos por uma das formas da lei, como pagamento ou compensação (art. 47, caput, I, e art. 27).</li><li>Conteúdo informativo. Não substitui a análise da contabilidade de cada empresa.</li></ol></div><p class="lei"><b>Base legal:</b> LC 214/2025, art. 47, caput, I (crédito do IBS e da CBS destacados e extintos), § 3º (vale também nas compras de optante pelo Simples Nacional) e § 9º, II (crédito limitado ao montante devido no Simples, quando o fornecedor não opta pelo regime regular); art. 41, § 3º (opção do Simples pelo regime regular do IBS e da CBS); art. 381 (crédito presumido do estoque). <b>Referências:</b> Consulta Optantes do Portal do Simples Nacional, Receita Federal (11/12/2026); LC 214/2025, com alterações da LC 227/2026 (<a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">planalto.gov.br</a>).</p></div></section>
+
+<section class="band" id="redacao">
+<div class="wrap">
+<h2>Redação</h2>
+<div class="authors">
+<div class="author"><div class="avatar"><img src="daniele-bitencourt.png" alt="Daniele Bitencourt"></div><div><b>Daniele Bitencourt</b><small>Estratégia Comercial</small><a class="li" href="https://www.linkedin.com/in/danielebitencourt/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="pollyanna-bruno.png" alt="Pollyanna Bruno"></div><div><b>Pollyanna Bruno</b><small>Tributarista</small><a class="li" href="https://www.linkedin.com/in/pollyanna-bruno-182a01181/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+<div class="author"><div class="avatar"><img src="oscar-lopes-da-silva.png" alt="Oscar Lopes da Silva"></div><div><b>Oscar Lopes da Silva</b><small>Consultor Tributário</small><a class="li" href="https://www.linkedin.com/in/oscar-lopes-da-silva-984b55245/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="stripe"></div>
+<footer class="foot"><img alt="PharmaScience" src="logo.png"/><p>Conteúdo informativo. Não substitui orientação de contador ou advogado tributarista.</p></footer>
+<div class="share-pop" id="sharePop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<div class="share-card">
+<h3 id="shareTitle">Compartilhar com cliente</h3>
+<p>Escolha como enviar o link desta página.</p>
+<div class="share-opts">
+<a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a id="shMail" href="#">E-mail</a>
+<a id="shIn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+<button type="button" id="shCopy">Copiar link</button>
+<button type="button" id="shImg" class="wide">Baixar imagens por etapa</button>
+</div>
+<span class="share-ok" id="shOk" aria-live="polite"></span>
+<button type="button" class="share-close" id="shClose">Fechar</button>
+</div>
+</div>
+<script>
+(function(){
+var pop=document.getElementById('sharePop'),ok=document.getElementById('shOk');
+function info(){var url=location.href.split('#')[0];var title=document.title;
+ var text='Material da PharmaScience sobre a Reforma Tributária: '+title;return{url:url,title:title,text:text}}
+function openPop(){var d=info();
+ document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url);
+ document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+encodeURIComponent(d.text+'\n\n'+d.url);
+ document.getElementById('shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(d.url);
+ ok.textContent='';pop.classList.add('open');document.getElementById('shCopy').focus()}
+function closePop(){pop.classList.remove('open')}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+ return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+ try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}document.body.removeChild(a)})}
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var d=info();
+ openPop()})});
+document.getElementById('shCopy').addEventListener('click',function(){copy(info().url).then(function(){ok.textContent='Link copiado. É só colar na mensagem.'},function(){ok.textContent=info().url})});
+document.getElementById('shClose').addEventListener('click',closePop);
+pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+})();
+</script>
+<script src="imagens.js?v=9"></script>
+</body>
+</html>
