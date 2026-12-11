@@ -20,6 +20,8 @@ a{color:var(--navy)}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
 .menu a:hover,.menu a:focus-visible{border-color:var(--navy);outline:none}
 .menu a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+.menu a.lr{gap:8px;border-color:#0bbcf0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#0bbcf0,#2b72aa) border-box;border:2px solid transparent}
+.menu a.lr b{display:inline-block;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#0bbcf0,#2b72aa);color:#fff;font-size:13px;font-weight:800;letter-spacing:.01em}
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
 header{padding:clamp(36px,6vw,72px) 0 18px}
 .tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff;background:var(--navy);margin-bottom:12px}
@@ -133,7 +135,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Varejo</span></li>
 <li><a href="credito.html">Como usar o crédito</a></li>
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Imposto na fonte</span></li>
-<li><a href="nao-e-simples.html">NÃO somos Simples</a></li>
+<li><a class="lr" href="nao-e-simples.html"><b>Lucro Real</b>NÃO somos Simples</a></li>
 <li><a href="#ficha">Ficha técnica</a></li>
 <li><a href="#video">Vídeo</a></li>
 <li><a href="#duvidas">Dúvidas</a></li>
