@@ -20,7 +20,10 @@ a{color:var(--navy)}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
 .menu a:hover,.menu a:focus-visible{border-color:var(--navy);outline:none}
 .menu a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
-.menu a.lr{gap:8px;border-color:#0bbcf0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#0bbcf0,#2b72aa) border-box;border:2px solid transparent}
+.menu a.lr{gap:8px}
+.lr-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#0bbcf0,#2b72aa);color:#fff;font-size:15px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 16px rgba(11,188,240,.25)}
+.card .lr-badge{align-self:flex-start;width:fit-content;margin:10px 0 2px}
+.dl .lr-badge{margin:0 0 10px}
 .menu a.lr b{display:inline-block;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#0bbcf0,#2b72aa);color:#fff;font-size:13px;font-weight:800;letter-spacing:.01em}
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
 header{padding:clamp(36px,6vw,72px) 0 18px}
@@ -135,7 +138,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Aerofrin · Varejo</span></li>
 <li><a href="credito.html">Como usar o crédito</a></li>
 <li><span class="soon" aria-disabled="true" title="Sendo avaliado por tributarista">Imposto na fonte</span></li>
-<li><a class="lr" href="nao-e-simples.html"><b>Lucro Real</b>NÃO somos Simples</a></li>
+<li><a class="lr" href="nao-e-simples.html"><b>Lucro Real</b>Não somos Simples</a></li>
 <li><a href="#ficha">Ficha técnica</a></li>
 <li><a href="#video">Vídeo</a></li>
 <li><a href="#duvidas">Dúvidas</a></li>
@@ -197,11 +200,11 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <span class="go eval"><i class="spin" aria-hidden="true"></i>Sendo avaliado por tributarista<span class="dots" aria-hidden="true"></span></span>
 </div></div>
 <a class="card" href="nao-e-simples.html"><div>
-<span class="num">6</span>
-<h2>PharmaScience NÃO é Simples Nacional: é Lucro Real</h2>
+<span class="num">6</span><span class="lr-badge">Lucro Real</span>
+<h2>PharmaScience é Lucro Real e NÃO é Simples Nacional</h2>
 <div class="big"><b>Crédito cheio</b><span>do IBS e da CBS destacados na nota</span></div>
 <p>A PharmaScience é Lucro Real e <strong>NÃO</strong> é Simples Nacional, com comprovante da Receita Federal. Veja por que isso faz diferença no crédito do cliente e como conferir o regime de qualquer fornecedor.</p>
-<ul class="chips"><li>Lucro Real</li><li>Comprovante da Receita</li><li>Crédito de IBS e CBS</li></ul>
+<ul class="chips"><li>Comprovante da Receita</li><li>Crédito de IBS e CBS</li></ul>
 <span class="go">Abrir o material <i>→</i></span>
 </div></a>
 </div>
@@ -212,7 +215,7 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;font-weight:800;color:var(-
 <a class="xls" href="ficha-tecnica-produtos-pharmascience.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar planilha (Excel)</a>
 </div></section>
 <section class="dl" id="comprovante"><div>
-<div><h2>Comprovante: PharmaScience <span class="nao">NÃO</span> é Simples Nacional</h2>
+<div><span class="lr-badge">Lucro Real</span><h2>Comprovante: PharmaScience <span class="nao">NÃO</span> é Simples Nacional</h2>
 <p>Consulta da Receita Federal (Consulta Optantes), CNPJ <span style="white-space:nowrap">25.773.037/0001-83</span>. A PharmaScience é Lucro Real: o IBS e a CBS da nossa nota voltam inteiros como crédito para o cliente. <a href="nao-e-simples.html">Entenda por quê</a>.</p></div>
 <a class="btn-dl" href="comprovante-simples-nacional-pharmascience.pdf" download="Comprovante-PharmaScience-NAO-optante-Simples-Nacional.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Baixar comprovante</a>
 </div></section>
