@@ -64,6 +64,8 @@
       '.sl-foot b{color:#161f78}' +
       '.sl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#0bbcf0 0%,#2b72aa 25%,#3a4470 50%,#2b72aa 75%,#0bbcf0 100%)}' +
       '.sl-foot a{color:#161f78;font-weight:700;text-decoration:underline}' +
+      '.sl-in .lei,.sl-in p.lei,.sl-in .base,.sl-qa small{font-size:10.5px!important;line-height:1.4!important;color:#5a6178!important}' +
+      '.sl-in .lei b{font-size:inherit!important}.sl-in .fine,.sl-in .fine li,.sl-in .fine p{font-size:11.5px!important;line-height:1.45!important}' +
       '.sl-in .sl-h{font-size:34px;line-height:1.15;color:#161f78;margin:0 0 18px;font-weight:800}' +
       '.sl-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
       '.sl-menu li{border:2px solid #0bbcf0;border-radius:16px;padding:14px 18px;background:#fff;display:flex;gap:14px;align-items:flex-start}' +
@@ -169,23 +171,44 @@
   function chunk(title, blocks, host, slides) {
     var all = [];
     blocks.forEach(function (b) { all = all.concat(splitBig(b, host)); });
-    var cur = [], limit = CH / MINS;
+    var limit = CH / MINS, out = [], cur = [];
+    function contHead() {
+      var c = document.createElement('h2');
+      c.className = 'sl-h';
+      c.textContent = title + ' (continuação)';
+      c.__cont = true;
+      return c;
+    }
     all.forEach(function (b) {
       var next = cur.concat([b]);
-      if (cur.length && measure(host, next) > limit) {
-        slides.push({ title: title, nodes: cur });
-        var cont = document.createElement('h2');
-        cont.className = 'sl-h';
-        cont.textContent = title + ' (continuação)';
-        cur = title ? [cont, b] : [b];
-      } else cur = next;
+      if (!cur.length) { cur = next; return; }
+      var h = measure(host, next);
+      if (h <= limit) { cur = next; return; }
+      /* tela atual ainda vazia demais: aceita apertar um pouco em vez de abrir outra quase vazia */
+      if (measure(host, cur) < limit * 0.5 && h <= limit * 1.45) { cur = next; return; }
+      out.push(cur);
+      cur = title ? [contHead(), b] : [b];
     });
-    if (cur.length) slides.push({ title: title, nodes: cur });
+    if (cur.length) out.push(cur);
+    /* sobra pequena no fim: junta com a tela anterior */
+    if (out.length > 1) {
+      var last = out[out.length - 1].filter(function (n) { return !n.__cont; });
+      var merged = out[out.length - 2].concat(last);
+      if (measure(host, merged) <= limit * 1.3) out.splice(out.length - 2, 2, merged);
+    }
+    out.forEach(function (n) { slides.push({ title: title, nodes: n }); });
     return slides;
   }
   function plan(host) {
-    var slides = [];
+    var slides = [], limit = CH / MINS;
     sections().forEach(function (sec) { chunk(titleOf(sec), blocksOf(sec), host, slides); });
+    /* bloco pequeno sozinho numa tela (observações, base legal): junta com a tela anterior */
+    for (var i = slides.length - 1; i > 0; i--) {
+      var s = slides[i];
+      if (measure(host, s.nodes) >= limit * 0.4) continue;
+      var merged = slides[i - 1].nodes.concat(s.nodes);
+      if (measure(host, merged) <= limit * 1.3) { slides[i - 1].nodes = merged; slides.splice(i, 1); }
+    }
     return slides;
   }
   function el(tag, cls, text) {
