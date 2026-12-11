@@ -612,7 +612,7 @@
     }
     function check() {
       /* aparece assim que o botão do topo sai da tela e fica até o fim da página */
-      show(top.getBoundingClientRect().bottom < 0);
+      show(top.getBoundingClientRect().bottom < 0 || window.scrollY > 500);
     }
     window.addEventListener('scroll', check, { passive: true });
     window.addEventListener('resize', check);
